@@ -1,0 +1,16 @@
+# The data builders only (Python 3.12). eval.py, fresh_items.py and analyze.py need the standard library alone, plus
+# vllm or torch + transformers to generate, both of which the Halo images ship. sample_answers.py needs vllm alone.
+pandas>=2.2
+pyarrow>=16
+requests>=2.32
+scikit-learn>=1.5        # build_cases.py near-duplicate groups
+datasketch>=1.6          # overlap.py, train_overlap.py, build_selfdistill.py
+sentence-transformers>=3.0
+torch>=2.4
+transformers>=4.57       # token counts in build_sft.py, build_retrainC.py, build_selfdistill.py
+huggingface_hub>=0.25    # build_general_set.py, build_selfdistill.py
+lm-eval==0.4.9           # optional, IFEval in eval.py --sets general; install with --no-deps
+langdetect
+immutabledict
+nltk
+modal>=1.0               # modal_app.py, optional

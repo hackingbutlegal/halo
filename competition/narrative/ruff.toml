@@ -1,0 +1,5 @@
+# The repository's lint and format rules; these command-line tools print their results, so T20 does not apply.
+extend = "../../pyproject.toml"
+
+[lint.per-file-ignores]
+"*.py" = ["T20"]
