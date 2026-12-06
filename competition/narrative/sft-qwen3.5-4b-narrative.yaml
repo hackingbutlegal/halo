@@ -1,0 +1,70 @@
+# Full fine-tune of Qwen3.5-4B into the narrative analyst: system + user -> one JSON answer, text only.
+# Rows: the final mix (narrative rows, extra `none` rows, news-register narrative rows and self-distilled replay; see
+# README.md, "Build the data"), published as the Hub dataset below. Every key exists at base_commit db5cca3f.
+#
+# One GPU, from the root of a Halo checkout inside the Halo image:
+#   python scripts/training/sft.py competition/narrative/sft-qwen3.5-4b-narrative.yaml \
+#     --output_dir=<scratch>/narrative-sft --report_to=none
+# The released model is this run's checkpoint merged 0.8 / 0.2 with the base (README.md, "Train").
+# Several GPUs on one node: torchrun --nproc_per_node=N with gradient_accumulation_steps divided by N keeps the
+# global batch of 16.
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-4B
+attn_implementation: flash_attention_2
+
+# --- Dataset ---
+dataset:
+- "{HF_NS}/narrative-analyst-sft@train"
+conversation_field: messages
+test_size: 0.01
+dataset_num_proc: 8
+
+# --- Sequence budget ---
+# The longest built row is 2,908 tokens with the Qwen3.5 chat template.
+max_length: 3072
+
+# --- Completion-only loss ---
+# Qwen3.5 renders an empty think block at the start of each assistant turn; it is trained as part of the reply.
+train_on_completions_only: true
+assistant_message_template: "<|im_start|>assistant\n"
+pad_token: <|endoftext|>
+eos_token: <|im_end|>
+
+# --- Training ---
+num_train_epochs: 1.0
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 2
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 0.05  # below 1: a fraction of the run
+weight_decay: 0.0
+max_grad_norm: 1.0
+bf16: true
+seed: 1234
+data_seed: 1234
+
+# --- Output ---
+output_dir: checkpoints/narrative-sft
+save_strategy: steps
+save_steps: 100000  # only the end-of-run checkpoint
+save_total_limit: 1
+save_only_model: true
+eval_strategy: steps
+eval_steps: 400
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loading ---
+dataloader_num_workers: 4
+remove_unused_columns: false
+
+# --- PEFT ---
+use_peft: false
