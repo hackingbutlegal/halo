@@ -1,0 +1,8 @@
+{
+  "command": "/usr/bin/python3 /job/samplers/sample_general.py --model /tmp/model/merged --items /job/eval/general_items.jsonl --out /tmp/answers/retrainC-merged-general.jsonl",
+  "returncode": 0,
+  "wall_seconds": 517.6,
+  "peak_gpu_memory_mib": 42079,
+  "model_repo_path": "merged",
+  "model_repo_revision": "de7060a68125ae4651312638a380849506907aaa"
+}

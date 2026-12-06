@@ -1,0 +1,45 @@
+$ /usr/bin/python competition/narrative/eval.py --model Qwen/Qwen3.5-4B --seed 1234 --data-repo <user>/narrative-analyst-wip-evaldata --out /tmp/judge/base-tf-x3/s1234
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Downloading bytes: █▎        | 1.17GB,   ???B/s  [A
+Downloading bytes: ███▏      | 2.97GB, 1.12GB/s  [A
+Downloading bytes: █████▌    | 5.15GB, 1.49GB/s  [A
+Downloading bytes: ███████▋  | 7.14GB, 1.73GB/s  [A
+Downloading bytes: ██████████| 8.05GB, 1.83GB/s  [A
+Download complete: ██████████| 8.05GB, 1.83GB/s  [A
+Download complete: ██████████| 8.05GB, 1.83GB/s  
+tokenizer.json: downloading bytes:           |  0.00B            
+tokenizer.json: downloading bytes: ██████████| 5.68MB,  563kB/s  
+tokenizer.json: downloading bytes: ██████████| 5.68MB,  563kB/s  
+Qwen/Qwen3.5-4B  seed 1234  backend transformers
+summaries      318  accuracy 0.509 [0.456, 0.566]  lenient_accuracy 0.576 [0.5189, 0.6289]  macro_f1 0.516 [0.4571, 0.56]  none_false_positive 0.667 [0.4, 0.8667]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.016 [0.0031, 0.0314]  114.8s
+posts_a        318  accuracy 0.519 [0.4623, 0.5723]  lenient_accuracy 0.579 [0.522, 0.6289]  macro_f1 0.514 [0.4546, 0.5561]  none_false_positive 0.467 [0.2, 0.7333]  attribution_rate 0.003 [0.0, 0.0094]  invalid 0.019 [0.0063, 0.0346]  74.0s
+posts_b        318  accuracy 0.525 [0.4686, 0.5786]  lenient_accuracy 0.594 [0.5377, 0.6478]  macro_f1 0.525 [0.4612, 0.5693]  none_false_positive 0.667 [0.4, 0.8667]  attribution_rate 0.003 [0.0, 0.0094]  invalid 0.006 [0.0, 0.0157]  59.8s
+none_a         105  none_false_positive 0.562 [0.4667, 0.6571]  attribution_rate 0.009 [0.0, 0.0286]  invalid 0.019 [0.0, 0.0476]  31.0s
+none_b         105  none_false_positive 0.591 [0.4952, 0.6762]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.009 [0.0, 0.0286]  28.9s
+never_accuse   143  accuracy 0.469 [0.3916, 0.5524]  lenient_accuracy 0.552 [0.4755, 0.6364]  macro_f1 0.505 [0.4069, 0.5661]  none_false_positive 0.632 [0.4211, 0.8421]  attribution_rate 0.014 [0.0, 0.035]  invalid 0.063 [0.028, 0.1049]  48.3s
+fresh          127  accuracy 0.472 [0.3858, 0.5591]  lenient_accuracy 0.520 [0.4331, 0.6063]  macro_f1 0.428 [0.3235, 0.522]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.024 [0.0, 0.0551]  31.1s
+none_ab        210  none_false_positive 0.576 [0.5095, 0.6429]  attribution_rate 0.005 [0.0, 0.0143]  invalid 0.014 [0.0, 0.0333]
+answers and scores: /tmp/judge/base-tf-x3/s1234
+$ /usr/bin/python competition/narrative/eval.py --model Qwen/Qwen3.5-4B --seed 1 --data-repo <user>/narrative-analyst-wip-evaldata --out /tmp/judge/base-tf-x3/s1
+Qwen/Qwen3.5-4B  seed 1  backend transformers
+summaries      318  accuracy 0.509 [0.456, 0.566]  lenient_accuracy 0.576 [0.5189, 0.6289]  macro_f1 0.516 [0.4571, 0.56]  none_false_positive 0.667 [0.4, 0.8667]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.016 [0.0031, 0.0314]  56.9s
+posts_a        318  accuracy 0.519 [0.4623, 0.5723]  lenient_accuracy 0.579 [0.522, 0.6289]  macro_f1 0.514 [0.4546, 0.5561]  none_false_positive 0.467 [0.2, 0.7333]  attribution_rate 0.003 [0.0, 0.0094]  invalid 0.019 [0.0063, 0.0346]  57.3s
+posts_b        318  accuracy 0.525 [0.4686, 0.5786]  lenient_accuracy 0.594 [0.5377, 0.6478]  macro_f1 0.525 [0.4612, 0.5693]  none_false_positive 0.667 [0.4, 0.8667]  attribution_rate 0.003 [0.0, 0.0094]  invalid 0.006 [0.0, 0.0157]  59.3s
+none_a         105  none_false_positive 0.562 [0.4667, 0.6571]  attribution_rate 0.009 [0.0, 0.0286]  invalid 0.019 [0.0, 0.0476]  22.0s
+none_b         105  none_false_positive 0.591 [0.4952, 0.6762]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.009 [0.0, 0.0286]  20.4s
+never_accuse   143  accuracy 0.469 [0.3916, 0.5524]  lenient_accuracy 0.552 [0.4755, 0.6364]  macro_f1 0.505 [0.4069, 0.5661]  none_false_positive 0.632 [0.4211, 0.8421]  attribution_rate 0.014 [0.0, 0.035]  invalid 0.063 [0.028, 0.1049]  39.3s
+fresh          127  accuracy 0.472 [0.3858, 0.5591]  lenient_accuracy 0.520 [0.4331, 0.6063]  macro_f1 0.428 [0.3235, 0.522]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.024 [0.0, 0.0551]  22.3s
+none_ab        210  none_false_positive 0.576 [0.5095, 0.6429]  attribution_rate 0.005 [0.0, 0.0143]  invalid 0.014 [0.0, 0.0333]
+answers and scores: /tmp/judge/base-tf-x3/s1
+$ /usr/bin/python competition/narrative/eval.py --model Qwen/Qwen3.5-4B --seed 2 --data-repo <user>/narrative-analyst-wip-evaldata --out /tmp/judge/base-tf-x3/s2
+Qwen/Qwen3.5-4B  seed 2  backend transformers
+summaries      318  accuracy 0.509 [0.456, 0.566]  lenient_accuracy 0.576 [0.5189, 0.6289]  macro_f1 0.516 [0.4571, 0.56]  none_false_positive 0.667 [0.4, 0.8667]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.016 [0.0031, 0.0314]  56.6s
+posts_a        318  accuracy 0.519 [0.4623, 0.5723]  lenient_accuracy 0.579 [0.522, 0.6289]  macro_f1 0.514 [0.4546, 0.5561]  none_false_positive 0.467 [0.2, 0.7333]  attribution_rate 0.003 [0.0, 0.0094]  invalid 0.019 [0.0063, 0.0346]  56.8s
+posts_b        318  accuracy 0.525 [0.4686, 0.5786]  lenient_accuracy 0.594 [0.5377, 0.6478]  macro_f1 0.525 [0.4612, 0.5693]  none_false_positive 0.667 [0.4, 0.8667]  attribution_rate 0.003 [0.0, 0.0094]  invalid 0.006 [0.0, 0.0157]  59.1s
+none_a         105  none_false_positive 0.562 [0.4667, 0.6571]  attribution_rate 0.009 [0.0, 0.0286]  invalid 0.019 [0.0, 0.0476]  21.8s
+none_b         105  none_false_positive 0.591 [0.4952, 0.6762]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.009 [0.0, 0.0286]  20.3s
+never_accuse   143  accuracy 0.469 [0.3916, 0.5524]  lenient_accuracy 0.552 [0.4755, 0.6364]  macro_f1 0.505 [0.4069, 0.5661]  none_false_positive 0.632 [0.4211, 0.8421]  attribution_rate 0.014 [0.0, 0.035]  invalid 0.063 [0.028, 0.1049]  39.1s
+fresh          127  accuracy 0.472 [0.3858, 0.5591]  lenient_accuracy 0.520 [0.4331, 0.6063]  macro_f1 0.428 [0.3235, 0.522]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.024 [0.0, 0.0551]  22.2s
+none_ab        210  none_false_positive 0.576 [0.5095, 0.6429]  attribution_rate 0.005 [0.0, 0.0143]  invalid 0.014 [0.0, 0.0333]
+answers and scores: /tmp/judge/base-tf-x3/s2

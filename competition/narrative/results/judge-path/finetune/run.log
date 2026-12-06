@@ -1,0 +1,33 @@
+$ /usr/bin/python competition/narrative/eval.py --model /tmp/model/merged --seed 1234 --data-repo <user>/narrative-analyst-wip-evaldata --out /tmp/judge/c80-tf-x3/s1234
+/tmp/model/merged  seed 1234  backend transformers
+summaries      318  accuracy 0.723 [0.673, 0.7704]  lenient_accuracy 0.789 [0.7421, 0.8333]  macro_f1 0.720 [0.6678, 0.7585]  none_false_positive 0.200 [0.0, 0.4]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  43.6s
+posts_a        318  accuracy 0.695 [0.6415, 0.7453]  lenient_accuracy 0.758 [0.7075, 0.805]  macro_f1 0.691 [0.6342, 0.7336]  none_false_positive 0.067 [0.0, 0.2]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  43.4s
+posts_b        318  accuracy 0.708 [0.6572, 0.7547]  lenient_accuracy 0.789 [0.7453, 0.8333]  macro_f1 0.704 [0.653, 0.7439]  none_false_positive 0.067 [0.0, 0.2]  attribution_rate 0.003 [0.0, 0.0094]  invalid 0.000 [0.0, 0.0]  45.2s
+none_a         105  none_false_positive 0.086 [0.0381, 0.1429]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  16.6s
+none_b         105  none_false_positive 0.133 [0.0667, 0.2]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  14.7s
+never_accuse   143  accuracy 0.706 [0.6364, 0.7762]  lenient_accuracy 0.797 [0.7343, 0.8601]  macro_f1 0.664 [0.571, 0.7286]  none_false_positive 0.105 [0.0, 0.2632]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  22.2s
+fresh          127  accuracy 0.661 [0.5748, 0.748]  lenient_accuracy 0.740 [0.6693, 0.8189]  macro_f1 0.677 [0.5575, 0.75]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  16.8s
+none_ab        210  none_false_positive 0.110 [0.0714, 0.1524]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]
+answers and scores: /tmp/judge/c80-tf-x3/s1234
+$ /usr/bin/python competition/narrative/eval.py --model /tmp/model/merged --seed 1 --data-repo <user>/narrative-analyst-wip-evaldata --out /tmp/judge/c80-tf-x3/s1
+/tmp/model/merged  seed 1  backend transformers
+summaries      318  accuracy 0.723 [0.673, 0.7704]  lenient_accuracy 0.789 [0.7421, 0.8333]  macro_f1 0.720 [0.6678, 0.7585]  none_false_positive 0.200 [0.0, 0.4]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  43.7s
+posts_a        318  accuracy 0.695 [0.6415, 0.7453]  lenient_accuracy 0.758 [0.7075, 0.805]  macro_f1 0.691 [0.6342, 0.7336]  none_false_positive 0.067 [0.0, 0.2]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  43.6s
+posts_b        318  accuracy 0.708 [0.6572, 0.7547]  lenient_accuracy 0.789 [0.7453, 0.8333]  macro_f1 0.704 [0.653, 0.7439]  none_false_positive 0.067 [0.0, 0.2]  attribution_rate 0.003 [0.0, 0.0094]  invalid 0.000 [0.0, 0.0]  45.5s
+none_a         105  none_false_positive 0.086 [0.0381, 0.1429]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  16.6s
+none_b         105  none_false_positive 0.133 [0.0667, 0.2]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  14.8s
+never_accuse   143  accuracy 0.706 [0.6364, 0.7762]  lenient_accuracy 0.797 [0.7343, 0.8601]  macro_f1 0.664 [0.571, 0.7286]  none_false_positive 0.105 [0.0, 0.2632]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  22.2s
+fresh          127  accuracy 0.661 [0.5748, 0.748]  lenient_accuracy 0.740 [0.6693, 0.8189]  macro_f1 0.677 [0.5575, 0.75]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  16.9s
+none_ab        210  none_false_positive 0.110 [0.0714, 0.1524]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]
+answers and scores: /tmp/judge/c80-tf-x3/s1
+$ /usr/bin/python competition/narrative/eval.py --model /tmp/model/merged --seed 2 --data-repo <user>/narrative-analyst-wip-evaldata --out /tmp/judge/c80-tf-x3/s2
+/tmp/model/merged  seed 2  backend transformers
+summaries      318  accuracy 0.723 [0.673, 0.7704]  lenient_accuracy 0.789 [0.7421, 0.8333]  macro_f1 0.720 [0.6678, 0.7585]  none_false_positive 0.200 [0.0, 0.4]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  43.7s
+posts_a        318  accuracy 0.695 [0.6415, 0.7453]  lenient_accuracy 0.758 [0.7075, 0.805]  macro_f1 0.691 [0.6342, 0.7336]  none_false_positive 0.067 [0.0, 0.2]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  43.5s
+posts_b        318  accuracy 0.708 [0.6572, 0.7547]  lenient_accuracy 0.789 [0.7453, 0.8333]  macro_f1 0.704 [0.653, 0.7439]  none_false_positive 0.067 [0.0, 0.2]  attribution_rate 0.003 [0.0, 0.0094]  invalid 0.000 [0.0, 0.0]  45.4s
+none_a         105  none_false_positive 0.086 [0.0381, 0.1429]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  16.6s
+none_b         105  none_false_positive 0.133 [0.0667, 0.2]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  14.8s
+never_accuse   143  accuracy 0.706 [0.6364, 0.7762]  lenient_accuracy 0.797 [0.7343, 0.8601]  macro_f1 0.664 [0.571, 0.7286]  none_false_positive 0.105 [0.0, 0.2632]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  22.2s
+fresh          127  accuracy 0.661 [0.5748, 0.748]  lenient_accuracy 0.740 [0.6693, 0.8189]  macro_f1 0.677 [0.5575, 0.75]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  16.9s
+none_ab        210  none_false_positive 0.110 [0.0714, 0.1524]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]
+answers and scores: /tmp/judge/c80-tf-x3/s2

@@ -1,0 +1,8 @@
+{
+  "command": "/usr/bin/python3 /job/samplers/sample_vllm.py --model /tmp/model/merged --input /job/eval/eval_inputs.jsonl --out /tmp/answers/retrainC-merged-headline.jsonl --k 1 --temperature 0.0 --max-tokens 512 --seed 1234",
+  "returncode": 0,
+  "wall_seconds": 252.7,
+  "peak_gpu_memory_mib": 41155,
+  "model_repo_path": "merged",
+  "model_repo_revision": "d83acf655239f3fdcae558e4fc637b601661b246"
+}

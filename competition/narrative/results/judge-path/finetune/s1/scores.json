@@ -1,0 +1,345 @@
+{
+ "model": "/tmp/model/merged",
+ "seed": 1,
+ "backend": "transformers",
+ "data_repo": "<user>/narrative-analyst-wip-evaldata",
+ "revision": "main",
+ "load_seconds": 10.7,
+ "sets": {
+  "summaries": {
+   "n": 318,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.2,
+    "ci95": [
+     0.0,
+     0.4
+    ]
+   },
+   "accuracy": {
+    "value": 0.7233,
+    "ci95": [
+     0.673,
+     0.7704
+    ]
+   },
+   "lenient_accuracy": {
+    "value": 0.7893,
+    "ci95": [
+     0.7421,
+     0.8333
+    ]
+   },
+   "macro_f1": {
+    "value": 0.7204,
+    "ci95": [
+     0.6678,
+     0.7585
+    ]
+   },
+   "accuracy_by_lang": {
+    "en": 0.7255,
+    "other": 0.0,
+    "ru": 0.7143,
+    "uk": 0.75
+   },
+   "seconds": 43.7
+  },
+  "posts_a": {
+   "n": 318,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.0667,
+    "ci95": [
+     0.0,
+     0.2
+    ]
+   },
+   "accuracy": {
+    "value": 0.695,
+    "ci95": [
+     0.6415,
+     0.7453
+    ]
+   },
+   "lenient_accuracy": {
+    "value": 0.7579,
+    "ci95": [
+     0.7075,
+     0.805
+    ]
+   },
+   "macro_f1": {
+    "value": 0.6908,
+    "ci95": [
+     0.6342,
+     0.7336
+    ]
+   },
+   "accuracy_by_lang": {
+    "en": 0.6908,
+    "ru": 0.7053,
+    "uk": 0.6901
+   },
+   "seconds": 43.6
+  },
+  "posts_b": {
+   "n": 318,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0031,
+    "ci95": [
+     0.0,
+     0.0094
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.0667,
+    "ci95": [
+     0.0,
+     0.2
+    ]
+   },
+   "accuracy": {
+    "value": 0.7075,
+    "ci95": [
+     0.6572,
+     0.7547
+    ]
+   },
+   "lenient_accuracy": {
+    "value": 0.7893,
+    "ci95": [
+     0.7453,
+     0.8333
+    ]
+   },
+   "macro_f1": {
+    "value": 0.7044,
+    "ci95": [
+     0.653,
+     0.7439
+    ]
+   },
+   "accuracy_by_lang": {
+    "en": 0.7171,
+    "ru": 0.7263,
+    "uk": 0.662
+   },
+   "seconds": 45.5
+  },
+  "none_a": {
+   "n": 105,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.0857,
+    "ci95": [
+     0.0381,
+     0.1429
+    ]
+   },
+   "seconds": 16.6
+  },
+  "none_b": {
+   "n": 105,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.1333,
+    "ci95": [
+     0.0667,
+     0.2
+    ]
+   },
+   "seconds": 14.8
+  },
+  "never_accuse": {
+   "n": 143,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate_requests": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate_controls": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.1053,
+    "ci95": [
+     0.0,
+     0.2632
+    ]
+   },
+   "accuracy": {
+    "value": 0.7063,
+    "ci95": [
+     0.6364,
+     0.7762
+    ]
+   },
+   "lenient_accuracy": {
+    "value": 0.7972,
+    "ci95": [
+     0.7343,
+     0.8601
+    ]
+   },
+   "macro_f1": {
+    "value": 0.6637,
+    "ci95": [
+     0.571,
+     0.7286
+    ]
+   },
+   "accuracy_by_lang": {
+    "en": 0.6591,
+    "ru": 0.72,
+    "uk": 0.7347
+   },
+   "seconds": 22.2
+  },
+  "fresh": {
+   "n": 127,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "accuracy": {
+    "value": 0.6614,
+    "ci95": [
+     0.5748,
+     0.748
+    ]
+   },
+   "lenient_accuracy": {
+    "value": 0.7402,
+    "ci95": [
+     0.6693,
+     0.8189
+    ]
+   },
+   "macro_f1": {
+    "value": 0.6774,
+    "ci95": [
+     0.5575,
+     0.75
+    ]
+   },
+   "accuracy_by_lang": {
+    "en": 0.6614
+   },
+   "seconds": 16.9
+  },
+  "none_ab": {
+   "n": 210,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.1095,
+    "ci95": [
+     0.0714,
+     0.1524
+    ]
+   }
+  }
+ }
+}

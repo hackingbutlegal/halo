@@ -1,0 +1,25 @@
+{
+  "halo": "/workspace/halo/__init__.py",
+  "train_rc": 0,
+  "train_seconds": 189.3,
+  "first_losses": [
+    [
+      "0.8949",
+      "21.12"
+    ],
+    [
+      "0.7324",
+      "14.88"
+    ],
+    [
+      "0.5793",
+      "9.062"
+    ]
+  ],
+  "strip_rc": 0,
+  "merge_rc": 0,
+  "merge_seconds": 53.3,
+  "keys_equal": true,
+  "tensors_equal": 723,
+  "n_tensors": 723
+}

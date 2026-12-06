@@ -1,0 +1,8 @@
+{
+  "command": "/usr/bin/python3 /job/samplers/sample_general.py --model /tmp/hf/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a --items /job/eval/general_items.jsonl --out /tmp/answers/base-hf-general.jsonl",
+  "returncode": 0,
+  "wall_seconds": 522.5,
+  "peak_gpu_memory_mib": 42079,
+  "model_repo_path": "hub:Qwen/Qwen3.5-4B@851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "model_repo_revision": "39647543300f44b19160b74d09af5624814497ee"
+}
