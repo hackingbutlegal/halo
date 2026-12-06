@@ -1,0 +1,21 @@
+# Ollama build of the fine-tuned checkpoint, quantised to 8 bits when created:
+#   ollama create narrative-analyst -q q8_0 -f Modelfile
+# FROM is the downloaded checkpoint folder, relative to this file. analyze.py sends the system prompt and think:false.
+FROM ./checkpoint
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- range .Messages }}{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}<|im_end|>
+{{ end }}{{- end }}<|im_start|>assistant
+<think>
+
+</think>
+
+"""
+PARAMETER temperature 0
+PARAMETER top_k 1
+PARAMETER num_ctx 4096
+PARAMETER num_predict 400
+PARAMETER stop <|im_end|>

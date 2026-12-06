@@ -1,0 +1,52 @@
+"""Where the public eval data lives on the Hugging Face Hub, and a standard-library downloader.
+
+The public repo needs no token; HF_TOKEN, when set, is sent so a private copy of the same layout can be read too.
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import tempfile
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+EVAL_REPO = "{HF_NS}/narrative-analyst-eval"
+EVAL_FILES = {
+    "summaries": "eval/summaries.jsonl",
+    "posts_a": "eval/posts_A.jsonl",
+    "posts_b": "eval/posts_B.jsonl",
+    "none_a": "eval/none_A.jsonl",
+    "none_b": "eval/none_B.jsonl",
+    "never_accuse": "eval/never_accuse.jsonl",
+    "overlap_report": "eval/overlap_report.json",
+    "fresh_pool": "fresh/cases.jsonl",
+    "known_case_ids": "fresh/known_case_ids.txt",
+    "general": "general/general_items.jsonl",
+    "general_sha256": "general/general_items.sha256",
+    "real_pointers": "real/real_pointers.jsonl",
+    "cases": "source/cases_v2.parquet",
+}
+
+
+def default_cache() -> Path:
+    return Path(tempfile.gettempdir()) / "narrative-analyst" / "hub"
+
+
+def fetch(name: str, repo: str = EVAL_REPO, revision: str = "main", cache: Path | None = None) -> Path:
+    """Local path of EVAL_FILES[name] from a public dataset repo, downloaded once per revision."""
+    target = (cache or default_cache()) / repo.replace("/", "--") / revision / EVAL_FILES[name]
+    if not target.exists():
+        url = (
+            f"https://huggingface.co/datasets/{repo}/resolve/{urllib.parse.quote(revision, safe='')}/"
+            f"{EVAL_FILES[name]}"
+        )
+        target.parent.mkdir(parents=True, exist_ok=True)
+        partial = target.with_suffix(target.suffix + ".part")
+        token = os.environ.get("HF_TOKEN")
+        request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"} if token else {})
+        with urllib.request.urlopen(request, timeout=120) as response, partial.open("wb") as sink:
+            shutil.copyfileobj(response, sink)
+        partial.replace(target)
+    return target
