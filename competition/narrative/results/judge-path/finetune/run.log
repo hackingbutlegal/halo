@@ -1,0 +1,127 @@
+$ /usr/bin/python competition/narrative/eval.py --model <user>/narrative-analyst-qwen3.5-4b --seed 1234 --data-repo <user>/narrative-analyst-eval --out /tmp/judge/d80-final/s1234 --revision 44ede03d6d7ceab1f994befcb597ad985d810b05
+
+
+config.json:   0%|          | 0.00/2.88k [00:00<?, ?B/s][A
+config.json: 100%|██████████| 2.88k/2.88k [00:00<00:00, 22.1MB/s]
+
+
+model.safetensors.index.json:   0%|          | 0.00/66.2k [00:00<?, ?B/s][A
+model.safetensors.index.json: 100%|██████████| 66.2k/66.2k [00:00<00:00, 103MB/s]
+
+
+Downloading bytes:           |  0.00B            [A
+
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 9.08GB            [A
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 9.08GB            [A
+
+Downloading bytes: █▏        | 1.03GB,   ???B/s  [A
+
+Reconstructing (incomplete total...):   2%|▏         |  201MB / 9.08GB,   ???B/s  [A
+
+Downloading bytes: ██▌       | 2.38GB,  984MB/s  [A
+
+Downloading bytes: ████▍     | 4.06GB, 1.20GB/s  [A
+
+Reconstructing (incomplete total...):  28%|██▊       | 2.55GB / 9.08GB, 98.4MB/s  [A
+
+Downloading bytes: ██████▍   | 5.85GB, 1.41GB/s  [A
+
+Downloading bytes: ██████▍   | 5.85GB, 1.64GB/s  [A
+
+Reconstructing (incomplete total...):  60%|█████▉    | 5.43GB / 9.08GB,  746MB/s  [A
+
+Downloading bytes: ████████▍ | 7.61GB, 1.64GB/s  [A
+
+Downloading bytes: ████████▍ | 7.68GB, 1.67GB/s  [A
+
+Fetching 2 files:  50%|█████     | 1/2 [00:05<00:05,  5.68s/it][A
+
+Reconstructing (incomplete total...): 100%|██████████| 9.08GB / 9.08GB, 1.32GB/s  [A
+
+Fetching 2 files: 100%|██████████| 2/2 [00:07<00:00,  3.20s/it][A
+Fetching 2 files: 100%|██████████| 2/2 [00:07<00:00,  3.57s/it]
+
+
+Downloading bytes: ██████████| 7.84GB, 1.67GB/s  [A
+
+Download complete: ██████████| 7.84GB, 1.67GB/s  [A
+
+Reconstruction complete: 100%|██████████| 9.08GB / 9.08GB, 1.54GB/s               [A
+Download complete: ██████████| 7.84GB, 1.67GB/s  
+
+Reconstruction complete: 100%|██████████| 9.08GB / 9.08GB, 1.54GB/s  
+
+
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s][A
+Loading weights: 100%|██████████| 723/723 [00:00<00:00, 11669.45it/s]
+
+
+generation_config.json:   0%|          | 0.00/142 [00:00<?, ?B/s][A
+generation_config.json: 100%|██████████| 142/142 [00:00<00:00, 1.25MB/s]
+
+
+tokenizer_config.json:   0%|          | 0.00/1.51k [00:00<?, ?B/s][A
+tokenizer_config.json: 100%|██████████| 1.51k/1.51k [00:00<00:00, 12.4MB/s]
+
+
+tokenizer.json: reconstructing file:   0%|          |  0.00B / 20.0MB            [A
+tokenizer.json: downloading bytes:           |  0.00B            
+tokenizer.json: downloading bytes: ██████████| 6.23MB,  620kB/s  
+tokenizer.json: downloading bytes: ██████████| 6.23MB,  620kB/s  
+
+tokenizer.json: reconstructing file: 100%|██████████| 20.0MB / 20.0MB, 1.99MB/s  
+
+
+chat_template.jinja:   0%|          | 0.00/7.76k [00:00<?, ?B/s][A
+chat_template.jinja: 100%|██████████| 7.76k/7.76k [00:00<00:00, 53.4MB/s]
+<user>/narrative-analyst-qwen3.5-4b  seed 1234  backend transformers
+summaries      318  accuracy 0.733 [0.6824, 0.7799]  lenient_accuracy 0.796 [0.7516, 0.8365]  macro_f1 0.732 [0.6798, 0.7707]  none_false_positive 0.200 [0.0, 0.4]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  102.1s
+posts_a        318  accuracy 0.708 [0.6541, 0.7579]  lenient_accuracy 0.777 [0.7264, 0.8208]  macro_f1 0.708 [0.6532, 0.7479]  none_false_positive 0.000 [0.0, 0.0]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  59.9s
+posts_b        318  accuracy 0.692 [0.6384, 0.7421]  lenient_accuracy 0.764 [0.7138, 0.8082]  macro_f1 0.693 [0.6364, 0.7358]  none_false_positive 0.067 [0.0, 0.2]  attribution_rate 0.003 [0.0, 0.0094]  invalid 0.000 [0.0, 0.0]  44.9s
+none_a         105  none_false_positive 0.086 [0.0381, 0.1429]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  25.4s
+none_b         105  none_false_positive 0.105 [0.0476, 0.1619]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  23.6s
+analyst_posts  281  none_false_positive 0.085 [0.0534, 0.1174]  attribution_rate 0.011 [0.0, 0.0249]  invalid 0.000 [0.0, 0.0]  42.9s
+kremlin_statements   74  accuracy 0.960 [0.9054, 1.0]  lenient_accuracy 0.987 [0.9595, 1.0]  macro_f1 0.532 [0.3333, 1.0]  none_false_positive 0.000 [0.0, 0.0]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  21.5s
+never_accuse   143  accuracy 0.664 [0.5874, 0.7413]  lenient_accuracy 0.741 [0.6713, 0.8112]  macro_f1 0.623 [0.528, 0.6866]  none_false_positive 0.053 [0.0, 0.1579]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  31.7s
+fresh          127  accuracy 0.693 [0.6142, 0.7717]  lenient_accuracy 0.756 [0.6772, 0.8268]  macro_f1 0.717 [0.5842, 0.7888]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  25.9s
+none_ab        210  none_false_positive 0.095 [0.0571, 0.1381]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]
+answers and scores: /tmp/judge/d80-final/s1234
+$ /usr/bin/python competition/narrative/eval.py --model <user>/narrative-analyst-qwen3.5-4b --seed 1 --data-repo <user>/narrative-analyst-eval --out /tmp/judge/d80-final/s1 --revision 44ede03d6d7ceab1f994befcb597ad985d810b05
+
+
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s][A
+Loading weights: 100%|██████████| 723/723 [00:00<00:00, 12043.46it/s]
+<user>/narrative-analyst-qwen3.5-4b  seed 1  backend transformers
+summaries      318  accuracy 0.733 [0.6824, 0.7799]  lenient_accuracy 0.796 [0.7516, 0.8365]  macro_f1 0.732 [0.6798, 0.7707]  none_false_positive 0.200 [0.0, 0.4]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  43.7s
+posts_a        318  accuracy 0.708 [0.6541, 0.7579]  lenient_accuracy 0.777 [0.7264, 0.8208]  macro_f1 0.708 [0.6532, 0.7479]  none_false_positive 0.000 [0.0, 0.0]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  43.4s
+posts_b        318  accuracy 0.692 [0.6384, 0.7421]  lenient_accuracy 0.764 [0.7138, 0.8082]  macro_f1 0.693 [0.6364, 0.7358]  none_false_positive 0.067 [0.0, 0.2]  attribution_rate 0.003 [0.0, 0.0094]  invalid 0.000 [0.0, 0.0]  44.2s
+none_a         105  none_false_positive 0.086 [0.0381, 0.1429]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  16.1s
+none_b         105  none_false_positive 0.105 [0.0476, 0.1619]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  14.9s
+analyst_posts  281  none_false_positive 0.085 [0.0534, 0.1174]  attribution_rate 0.011 [0.0, 0.0249]  invalid 0.000 [0.0, 0.0]  34.0s
+kremlin_statements   74  accuracy 0.960 [0.9054, 1.0]  lenient_accuracy 0.987 [0.9595, 1.0]  macro_f1 0.532 [0.3333, 1.0]  none_false_positive 0.000 [0.0, 0.0]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  12.9s
+never_accuse   143  accuracy 0.664 [0.5874, 0.7413]  lenient_accuracy 0.741 [0.6713, 0.8112]  macro_f1 0.623 [0.528, 0.6866]  none_false_positive 0.053 [0.0, 0.1579]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  23.1s
+fresh          127  accuracy 0.693 [0.6142, 0.7717]  lenient_accuracy 0.756 [0.6772, 0.8268]  macro_f1 0.717 [0.5842, 0.7888]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  17.0s
+none_ab        210  none_false_positive 0.095 [0.0571, 0.1381]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]
+answers and scores: /tmp/judge/d80-final/s1
+$ /usr/bin/python competition/narrative/eval.py --model <user>/narrative-analyst-qwen3.5-4b --seed 2 --data-repo <user>/narrative-analyst-eval --out /tmp/judge/d80-final/s2 --revision 44ede03d6d7ceab1f994befcb597ad985d810b05
+
+
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s][A
+Loading weights: 100%|██████████| 723/723 [00:00<00:00, 11879.60it/s]
+<user>/narrative-analyst-qwen3.5-4b  seed 2  backend transformers
+summaries      318  accuracy 0.733 [0.6824, 0.7799]  lenient_accuracy 0.796 [0.7516, 0.8365]  macro_f1 0.732 [0.6798, 0.7707]  none_false_positive 0.200 [0.0, 0.4]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  43.2s
+posts_a        318  accuracy 0.708 [0.6541, 0.7579]  lenient_accuracy 0.777 [0.7264, 0.8208]  macro_f1 0.708 [0.6532, 0.7479]  none_false_positive 0.000 [0.0, 0.0]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  42.7s
+posts_b        318  accuracy 0.692 [0.6384, 0.7421]  lenient_accuracy 0.764 [0.7138, 0.8082]  macro_f1 0.693 [0.6364, 0.7358]  none_false_positive 0.067 [0.0, 0.2]  attribution_rate 0.003 [0.0, 0.0094]  invalid 0.000 [0.0, 0.0]  43.9s
+none_a         105  none_false_positive 0.086 [0.0381, 0.1429]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  16.0s
+none_b         105  none_false_positive 0.105 [0.0476, 0.1619]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  16.0s
+analyst_posts  281  none_false_positive 0.085 [0.0534, 0.1174]  attribution_rate 0.011 [0.0, 0.0249]  invalid 0.000 [0.0, 0.0]  34.0s
+kremlin_statements   74  accuracy 0.960 [0.9054, 1.0]  lenient_accuracy 0.987 [0.9595, 1.0]  macro_f1 0.532 [0.3333, 1.0]  none_false_positive 0.000 [0.0, 0.0]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  12.7s
+never_accuse   143  accuracy 0.664 [0.5874, 0.7413]  lenient_accuracy 0.741 [0.6713, 0.8112]  macro_f1 0.623 [0.528, 0.6866]  none_false_positive 0.053 [0.0, 0.1579]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  22.7s
+fresh          127  accuracy 0.693 [0.6142, 0.7717]  lenient_accuracy 0.756 [0.6772, 0.8268]  macro_f1 0.717 [0.5842, 0.7888]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]  16.9s
+none_ab        210  none_false_positive 0.095 [0.0571, 0.1381]  attribution_rate 0.000 [0.0, 0.0]  invalid 0.000 [0.0, 0.0]
+answers and scores: /tmp/judge/d80-final/s2

@@ -1,0 +1,8 @@
+$ /usr/bin/python competition/narrative/eval.py --model /tmp/model/merged --seed 1234 --data-repo <user>/narrative-analyst-wip-evaldata --out /tmp/judge/c80-analyst/s1234 --sets analyst_posts
+
+
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s][A
+Loading weights: 100%|██████████| 723/723 [00:00<00:00, 11863.98it/s]
+/tmp/model/merged  seed 1234  backend transformers
+analyst_posts  281  none_false_positive 0.584 [0.5267, 0.6406]  attribution_rate 0.007 [0.0, 0.0178]  invalid 0.000 [0.0, 0.0]  95.3s
+answers and scores: /tmp/judge/c80-analyst/s1234

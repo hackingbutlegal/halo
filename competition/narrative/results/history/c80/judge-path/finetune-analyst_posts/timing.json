@@ -1,0 +1,15 @@
+{
+  "name": "c80-analyst",
+  "model_arg": "repo:<user>/narrative-analyst-wip-retrainC:merged",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB",
+  "torch_transformers_vllm": "2.11.0+cu130 5.24.1 False",
+  "private_download_seconds": 5.9,
+  "runs": [
+    {
+      "seed": "1234",
+      "command": "/usr/bin/python competition/narrative/eval.py --model /tmp/model/merged --seed 1234 --data-repo <user>/narrative-analyst-wip-evaldata --out /tmp/judge/c80-analyst/s1234 --sets analyst_posts",
+      "returncode": 0,
+      "wall_seconds": 109.1
+    }
+  ]
+}
