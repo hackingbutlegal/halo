@@ -1,6 +1,7 @@
 """Lay out the two public Hub datasets from a built data folder: the SFT rows, and the eval repo in hub.EVAL_FILES's
-layout (the deduplicated eval sets, the sealed fresh pool, the mirror's case ids, the general items, real-text
-pointers and the labelled cases). It copies and checks; uploading is `hf upload <repo> <folder> --repo-type dataset`.
+layout (the deduplicated eval sets, the analyst's posts, the kremlin.ru set, the sealed fresh pool, the mirror's case
+ids, the general items, the real-text pointers and the labelled cases). It copies and checks; uploading is
+`hf upload <repo> <folder> --repo-type dataset`.
 """
 
 from __future__ import annotations
@@ -23,12 +24,16 @@ EVAL_SOURCES = {
     "none_a": "eval/overlap/eval_none_A.dedup.jsonl",
     "none_b": "eval/overlap/eval_none_B.dedup.jsonl",
     "never_accuse": "eval/overlap/never_accuse_eval.dedup.jsonl",
+    "analyst_posts": "eval/analyst_posts.jsonl",
+    "kremlin_statements": "real/kremlin_statements.jsonl",
     "overlap_report": "eval/overlap/overlap_report.json",
     "general": "general/general_items.jsonl",
     "general_sha256": "general/general_items.sha256",
     "real_pointers": "real/real_pointers.jsonl",
     "cases": "cases_v2.parquet",
 }
+POINTERS = Path(__file__).resolve().parent / "pointers"
+POINTER_FILES = ("doppel_pointers", "mid_pointers", "rt_pointers")
 
 
 def _copy(source: Path, target: Path) -> None:
@@ -52,9 +57,12 @@ def main() -> None:
     eval_dir = a.out / "eval"
     for name, source in EVAL_SOURCES.items():
         _copy(a.data / source, eval_dir / EVAL_FILES[name])
-    pointers = [json.loads(line) for line in (eval_dir / EVAL_FILES["real_pointers"]).open(encoding="utf-8")]
-    if any("input" in row for row in pointers):
-        raise SystemExit("real_pointers.jsonl holds article text; publish the pointers only (fetch_real.py)")
+    for name in POINTER_FILES:
+        _copy(POINTERS / f"{name}.jsonl", eval_dir / EVAL_FILES[name])
+    for name in ("real_pointers", *POINTER_FILES):
+        pointers = [json.loads(line) for line in (eval_dir / EVAL_FILES[name]).open(encoding="utf-8")]
+        if any("input" in row or "text" in row for row in pointers):
+            raise SystemExit(f"{EVAL_FILES[name]} holds source text; publish the pointers only")
     fresh_items.load_pool(a.fresh_pool)
     _copy(a.fresh_pool, eval_dir / EVAL_FILES["fresh_pool"])
     links = pd.read_parquet(a.mirror, columns=["link"]).link.str.extract(r"/report/([^/?#]+)/?")[0].dropna()

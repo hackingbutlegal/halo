@@ -1,6 +1,7 @@
 # Full fine-tune of Qwen3.5-4B into the narrative analyst: system + user -> one JSON answer, text only.
-# Rows: the final mix (narrative rows, extra `none` rows, news-register narrative rows and self-distilled replay; see
-# README.md, "Build the data"), published as the Hub dataset below. Every key exists at base_commit db5cca3f.
+# Rows: the retrain D mix (narrative rows, `none` rows in news and real-post registers, news-register and sarcastic
+# narrative rows and self-distilled replay; see README.md, "Build the data"), published as the Hub dataset below,
+# 34,828 rows, 2,155 steps on one GPU. Every key exists at base_commit db5cca3f.
 #
 # One GPU, from the root of a Halo checkout inside the Halo image:
 #   python scripts/training/sft.py competition/narrative/sft-qwen3.5-4b-narrative.yaml \

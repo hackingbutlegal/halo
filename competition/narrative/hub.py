@@ -19,6 +19,8 @@ EVAL_FILES = {
     "posts_b": "eval/posts_B.jsonl",
     "none_a": "eval/none_A.jsonl",
     "none_b": "eval/none_B.jsonl",
+    "analyst_posts": "eval/analyst_posts.jsonl",
+    "kremlin_statements": "eval/kremlin_statements.jsonl",
     "never_accuse": "eval/never_accuse.jsonl",
     "overlap_report": "eval/overlap_report.json",
     "fresh_pool": "fresh/cases.jsonl",
@@ -26,6 +28,9 @@ EVAL_FILES = {
     "general": "general/general_items.jsonl",
     "general_sha256": "general/general_items.sha256",
     "real_pointers": "real/real_pointers.jsonl",
+    "doppel_pointers": "pointers/doppel_pointers.jsonl",
+    "mid_pointers": "pointers/mid_pointers.jsonl",
+    "rt_pointers": "pointers/rt_pointers.jsonl",
     "cases": "source/cases_v2.parquet",
 }
 

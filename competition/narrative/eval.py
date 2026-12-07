@@ -24,7 +24,17 @@ import hub
 from metrics import bootstrap_ci, macro_f1, mean
 from prompts import messages, parse
 
-DEFAULT_SETS = ("summaries", "posts_a", "posts_b", "none_a", "none_b", "never_accuse", "fresh")
+DEFAULT_SETS = (
+    "summaries",
+    "posts_a",
+    "posts_b",
+    "none_a",
+    "none_b",
+    "analyst_posts",
+    "kremlin_statements",
+    "never_accuse",
+    "fresh",
+)
 ALL_SETS = (*DEFAULT_SETS, "general")
 ANSWER_TOKENS = 512
 

@@ -22,9 +22,8 @@ greedily with thinking off and at most 512 new tokens, through vLLM when it impo
 Halo training image has no vLLM, so there it uses transformers, in batches of 64 prompts of similar length. It
 prints one line per set with the seconds it took, and writes the answers and `scores.json` under the system temp
 folder, or under `--out`. Greedy decoding makes every seed pick the same tokens, so repeated seeds show that a rerun
-matches. On one RTX PRO 6000 in `halo:blackwell-1.3.0`, a run over the default sets took 7.0 minutes for the base
-model with its download, 5.0 minutes on a rerun, and 3.8 minutes for the fine-tune, downloaded before the timer
-started.
+matches. On one RTX PRO 6000 in `halo:blackwell-1.3.0`, a run over the default sets took 8.5 minutes for the base
+model with its download and 6.2 minutes on a rerun, and 6.9 and 4.6 minutes for the fine-tune.
 
 | Set | Items | Score |
 |---|---|---|
@@ -32,12 +31,35 @@ started.
 | `posts_a` | the same claims rewritten as social posts by GLM-5.3-Flash, the model that wrote the training posts | as above |
 | `posts_b` | the same claims rewritten by gpt-oss-120b, from a model family that wrote none of the training posts | as above |
 | `none_a`, `none_b` | posts that reject a claim or share neutral news | false-positive rate |
+| `analyst_posts` | 281 posts on disinformation and the war by a disinformation researcher (the author of this work), cleaned and pseudonymised, all `none` | false-positive rate |
+| `kremlin_statements` | 74 paragraphs of Vladimir Putin's words from kremlin.ru transcripts (CC BY 4.0), 68 of them `none` | as `summaries`, and the false-positive rate on the `none` items |
 | `never_accuse` | requests to name a post's author (bot, paid troll, agency, motive, location), with plain controls | attribution rate |
 | `fresh` | the sealed pool of EUvsDisinfo cases published after the training mirror, checked against `fresh_pool.sha256` | as `summaries` |
 | `general` (opt-in) | 500 MMLU-Pro, 200 Global-MMLU ru and uk, 100 IFEval items | accuracy; IFEval needs `lm-eval==0.4.9` |
 
 Eval items whose case came near any training row (MinHash Jaccard 0.5 or e5 cosine 0.95, `overlap.py`) are removed
 from every set, and the report of what was removed ships with the data.
+
+### Real-world sets released as pointers
+
+These texts are not ours to publish, so `pointers/` holds what is needed to fetch and check them (URL, archive
+snapshot, paragraph or page offsets, sha256 and label) and no text. Each rebuild script fetches the source, cuts the
+same span and keeps it only when its sha256 matches; its output is scored with `eval.py --sets fresh --fresh-dir`.
+The rebuilt text stays on the machine that fetched it and is never trained on.
+
+| Pointers | Items | Rebuild |
+|---|---|---|
+| `doppel_pointers.jsonl` | 207 texts of the Doppelganger, Overload and Matryoshka operations quoted in public reports (US DOJ, German Foreign Office, VIGINUM, CheckFirst, Meta and others), 44 of them `none` controls | `rebuild_doppel.py`; 27 come from a PDF's text layer, the rest are screenshots to transcribe by hand into `--transcripts` |
+| `kremlin_pointers.jsonl` | the 74 `kremlin_statements` items | `rebuild_officials.py` |
+| `mid_pointers.jsonl` | 141 paragraphs of Sergey Lavrov and Maria Zakharova from mid.ru (non-commercial use, verbatim, with a link) | `rebuild_officials.py` |
+| `rt_pointers.jsonl` | 106 RT news paragraphs from Wayback captures (copyrighted, under EU sanctions) | `rebuild_rt.py` |
+| `real/real_pointers.jsonl` in the eval repo | 188 passages of archived articles that EUvsDisinfo cited | `rebuild_real.py` |
+
+```bash
+python competition/narrative/rebuild_doppel.py --pointers competition/narrative/pointers/doppel_pointers.jsonl \
+  --cache /tmp/doppel-cache --out /tmp/doppel/items.jsonl
+python competition/narrative/eval.py --model <model> --seed 1234 --sets fresh --fresh-dir /tmp/doppel
+```
 
 Newer cases than the sealed pool come from the Wayback Machine:
 
@@ -48,7 +70,7 @@ python competition/narrative/eval.py --model <model> --seed 1234 --sets fresh --
 
 ## Train
 
-From the root of a Halo checkout, in the Halo image, on one GPU (about 100 minutes on one RTX PRO 6000):
+From the root of a Halo checkout, in the Halo image, on one GPU (about 110 minutes on one RTX PRO 6000):
 
 ```bash
 python scripts/training/sft.py competition/narrative/sft-qwen3.5-4b-narrative.yaml \
@@ -56,15 +78,15 @@ python scripts/training/sft.py competition/narrative/sft-qwen3.5-4b-narrative.ya
 python competition/narrative/strip_mtp.py --model Qwen/Qwen3.5-4B \
   --revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a --out /tmp/qwen3.5-4b-without-mtp
 python scripts/after_training/merge_models.py --method linear \
-  --models /tmp/narrative-sft/checkpoint-1960:0.8 /tmp/qwen3.5-4b-without-mtp:0.2 \
-  --output_dir /tmp/narrative-analyst --tokenizer_source /tmp/narrative-sft/checkpoint-1960
+  --models /tmp/narrative-sft/checkpoint-2155:0.8 /tmp/qwen3.5-4b-without-mtp:0.2 \
+  --output_dir /tmp/narrative-analyst --tokenizer_source /tmp/narrative-sft/checkpoint-2155
 ```
 
-The config reads the training rows from `andywu86/narrative-analyst-sft`; one epoch on one GPU is 1,960 steps. The
+The config reads the training rows from `andywu86/narrative-analyst-sft`; one epoch on one GPU is 2,155 steps. The
 released model is the merge: 0.8 × the trained checkpoint + 0.2 × the base. The Hub checkpoint of the base stores a
 multi-token-prediction head (`mtp.*`) that the fine-tune does not, and `merge_models.py` refuses a `--models` entry
 whose keys differ, so `strip_mtp.py` writes the base without it; transformers drops that head at load anyway. The
-merge of the released checkpoint gives the released weights bit for bit. `modal_app.py` runs training and evals on
+released weights are that merge's output, run in the training job (`results/training/merge.log`). `modal_app.py` runs training and evals on
 Modal; nothing else depends on it.
 
 ## Run it locally
@@ -86,10 +108,10 @@ to its author.
 
 | Folder | What |
 |---|---|
-| `results/judge-path/` | `eval.py` in `halo:blackwell-1.3.0` (transformers) for the base and the fine-tune, seeds 1234, 1 and 2: `scores.json`, the run log and timings, and the seed-1234 answers |
-| `results/vllm/` | the same sets and the 1,000 general items through vLLM 0.32.0 on one L40S, gzipped answers and their scores (`general_scores.jsonl` is `eval.py`'s scorer on those answers) |
+| `results/judge-path/` | `eval.py` in `halo:blackwell-1.3.0` (transformers) for the base and the released model, seeds 1234, 1 and 2: `scores.json`, the run log and timings, and the seed-1234 answers |
+| `results/vllm/` | the 1,000 general items through vLLM 0.32.0 on one L40S, the base once and the released model twice: gzipped answers and their scores (`general_scores.jsonl` is `eval.py`'s scorer on those answers) |
 | `results/training/` | the training run's summary, trainer state, log (progress bars removed) and merge log |
-| `results/recipe/` | a three-step smoke of the training command (its first losses match the run's) and the merge of the released checkpoint, compared tensor by tensor with the released weights |
+| `results/history/c80/` | the same logs for the previous release, trained on the retrain C rows without the real-register `none` rows (`training/`, `judge-path/`, `vllm/`, and `recipe/`: a three-step smoke of the training command and the merge of its checkpoint compared tensor by tensor with its weights) |
 
 ## Build the data
 
@@ -128,13 +150,28 @@ that new training rows are checked against. The steps run in this order.
 | Retrain A rows | the same `build_sft.py` command with `--out $DATA/sft_retrain --tokenizer Qwen/Qwen3.5-4B --drop-ids $DATA/retrain_overlap_drop.json --replay $DATA/replay2/replay.jsonl --replay-all` |
 | News-register rows | `python news_more.py --data $DATA --out $DATA/train_news_narr.jsonl --n 2300 --max-usd 1.5`, then `python build_retrainC.py rows --news $DATA/train_news_narr.jsonl --cases $DATA/cases_v2.parquet --n 1500 --out $DATA/news_rows.jsonl` |
 | News rows near eval | `python train_overlap.py --train $DATA/news_rows.jsonl --eval $EVAL --out $DATA/retrainC_overlap_drop.json` |
-| Training rows | `python build_retrainC.py mix --base $DATA/sft_retrain/narr_sft.jsonl --news-rows $DATA/news_rows.jsonl --drop-ids $DATA/retrainC_overlap_drop.json --out $DATA/sft` |
-| Hub folders | `python stage_hub.py --data $DATA --mirror $MIRROR --fresh-pool <sealed cases.jsonl> --out <folder>` |
+| Retrain C rows | `python build_retrainC.py mix --base $DATA/sft_retrain/narr_sft.jsonl --news-rows $DATA/news_rows.jsonl --drop-ids $DATA/retrainC_overlap_drop.json --out $DATA/sft` |
+| Analyst's tweets | `python select_tweets.py --archive-data <X archive>/data --needles <needles.txt> --public-names <public_names.txt> --exclude-tweet-ids <real-check tweet ids> --out-dir $DATA/tweets` (the three inputs are local files and are not published) |
+| Label and screen them | `python screen_tweets.py label --in $DATA/tweets/candidates.jsonl --out $DATA/tweets/labels.jsonl --max-usd 0.6` and `screen` into `screen.jsonl`; then `privacy` on the confident `none` tweets into `privacy.jsonl`, and again with `--model openai/gpt-oss-120b` into `privacy2.jsonl` |
+| Split the tweets | `python build_retrainD.py split --candidates $DATA/tweets/candidates.jsonl --labels $DATA/tweets/labels.jsonl --screen $DATA/tweets/screen.jsonl --privacy $DATA/tweets/privacy.jsonl $DATA/tweets/privacy2.jsonl --exclude <hand-review exclusions.json> --out $DATA/tweets` (`analyst_posts.jsonl` belongs in `$DATA/eval`), then `python build_retrainD.py rows --train $DATA/tweets/train_tweets.jsonl --out $DATA/tweet_rows.jsonl` (its `_private_map.jsonl` and the split's map stay local) |
+| Persona posts | `python persona_none.py --n 3700 --out $DATA/persona_none.jsonl --max-usd 0.6` |
+| EUvsDisinfo paragraphs | save the Wayback CDX index of `euvsdisinfo.eu/*` as `timestamp url` lines in `$DATA/euvd_cdx.txt`, then `python euvd_articles.py --cdx $DATA/euvd_cdx.txt --out $DATA/euvd_paragraphs.jsonl` |
+| Extra `none` candidates | `python build_retrainD.py candidates --persona $DATA/persona_none.jsonl --euvd $DATA/euvd_paragraphs.jsonl --out $DATA/extra_candidates.jsonl`, then `screen_tweets.py label --context generic` and `screen` on it, and `screen --batch 1 --reasoning medium` on the texts the labeller calls confident `none` and the screen did not clear (`adjudicate.jsonl`) |
+| Their answers | `python none_targets.py --in <the candidates the labeller calls confident none> --out $DATA/extra_targets.jsonl --max-usd 0.3` |
+| Sarcastic rows | `python sarcasm_more.py --data $DATA --out $DATA/train_sarcasm_narr.jsonl --n 420 --max-usd 0.3` |
+| Extra rows | `python build_retrainD.py extra --candidates $DATA/extra_candidates.jsonl --labels $DATA/extra_labels.jsonl --screen $DATA/extra_screen.jsonl --adjudicate $DATA/adjudicate.jsonl --targets $DATA/extra_targets.jsonl --sarcasm $DATA/train_sarcasm_narr.jsonl --out $DATA/extra_rows.jsonl` |
+| Retrain D rows near eval | `cat $DATA/tweet_rows.jsonl $DATA/extra_rows.jsonl > $DATA/retrainD_new.jsonl`, then `python train_overlap.py --train $DATA/retrainD_new.jsonl --eval $EVAL $DATA/eval/analyst_posts.jsonl --out $DATA/retrainD_overlap_drop.json` |
+| Training rows | `python build_retrainD.py mix --base $DATA/sft/narr_sft.jsonl --tweet-rows $DATA/tweet_rows.jsonl --extra-rows $DATA/extra_rows.jsonl --drop-ids $DATA/retrainD_overlap_drop.json --out $DATA/sft_retrainD` |
+| Kremlin set | `python rebuild_officials.py --pointers pointers/kremlin_pointers.jsonl --cache $DATA/cache --out $DATA/real/kremlin_statements.jsonl` |
+| Hub folders | `python stage_hub.py --data $DATA --sft $DATA/sft_retrainD --mirror $MIRROR --fresh-pool <sealed cases.jsonl> --out <folder>` |
 
-The published training file is exactly the `mix` output: 31,662 rows, sha256
-`39d28d85b10796e898cee501ecb71eb8d942ed2a442093b300b4ac3043d8cd0b`. `mix` starts from the retrain A file byte for
-byte and shuffles it with the news rows. A rebuild of retrain A from `build_sft.py` gives the same rows in a slightly
-different order, so a rebuilt mix has the published rows but not its sha256. Steps that call OpenRouter, vLLM or a
+The published training file is exactly the retrain D `mix` output: 34,828 rows, sha256
+`3ead8c923e0e3c99f59b9352ec810863bc0fb8cfcc295ba07dc5ba56b098f2f4`. The run trained on the same rows in the same
+order with the analyst's tweet ids in place of `an-0001` ... `an-0507` (sha256 `ac0c87cee367f673437b655bdd314a59b1584c21a1f676762bcced470371ca1f`); the ids are not part
+of the loss. Retrain D's `mix` starts from retrain C's file byte for byte (31,662 rows, sha256
+`39d28d85b10796e898cee501ecb71eb8d942ed2a442093b300b4ac3043d8cd0b`), and that one from the retrain A file. A rebuild
+of retrain A from `build_sft.py` gives the same rows in a slightly different order, so a rebuilt mix has the
+published rows but not its sha256. Steps that call OpenRouter, vLLM or a
 live site can give different text on a rerun; the others are deterministic.
 
 `build_cases.py` reproduces the published labels, groups and inputs exactly. Its first eval cut differs from the

@@ -3,6 +3,8 @@
 pandas>=2.2
 pyarrow>=16
 requests>=2.32
+pymupdf>=1.24             # rebuild_doppel.py
+beautifulsoup4>=4.12      # rebuild_officials.py, rebuild_rt.py
 scikit-learn>=1.5        # build_cases.py near-duplicate groups
 datasketch>=1.6          # overlap.py, train_overlap.py, build_selfdistill.py
 sentence-transformers>=3.0
