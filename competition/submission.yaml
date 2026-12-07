@@ -74,7 +74,7 @@ result:
   value: 0.7075       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 1234
-  conditions: "python competition/narrative/eval.py in the public Halo image halo:blackwell-1.3.0 (transformers 5.24.1 backend, no vLLM) on one RTX PRO 6000 Blackwell; greedy decoding, thinking off, at most 512 new tokens, batch 64; 318 posts_b items; seeds 1234, 1 and 2; eval data at {EVAL_REVISION} of {HF_NS}/narrative-analyst-eval. The general-ability points ran the recorded protocol through vLLM 0.32.0 on one L40S, base once and the fine-tune twice."    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "python competition/narrative/eval.py in the public Halo image halo:blackwell-1.3.0 (transformers 5.24.1 backend, no vLLM) on one RTX PRO 6000 Blackwell; greedy decoding, thinking off, at most 512 new tokens, batch 64; 318 posts_b items; seeds 1234, 1 and 2; eval data at 88a4e78aaa02d2cd9282411588f66798f0b72269 of andywu86/narrative-analyst-eval. The general-ability points ran the recorded protocol through vLLM 0.32.0 on one L40S, base once and the fine-tune twice."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -131,15 +131,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "https://huggingface.co/{HF_NS}/narrative-analyst-qwen3.5-4b"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/andywu86/narrative-analyst-qwen3.5-4b"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/narrative/sft-qwen3.5-4b-narrative.yaml"            # path of the Halo config you trained with
   command: "python scripts/training/sft.py competition/narrative/sft-qwen3.5-4b-narrative.yaml --output_dir=/tmp/narrative-sft --report_to=none"           # the training command you ran. Its seed goes in result.seed.
-  dataset: "https://huggingface.co/datasets/{HF_NS}/narrative-analyst-sft"           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/andywu86/narrative-analyst-sft"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/narrative"      # path of the code that generated it
   generated_with: ["OpenRouter: z-ai/glm-5.3-flash", "OpenRouter: openai/gpt-oss-20b", "OpenRouter: openai/gpt-oss-120b", "Modal: Qwen/Qwen3.5-4B"]    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python competition/narrative/eval.py --model <Qwen/Qwen3.5-4B or {HF_NS}/narrative-analyst-qwen3.5-4b> --seed <seed>"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: "https://huggingface.co/datasets/{HF_NS}/narrative-analyst-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "python competition/narrative/eval.py --model <Qwen/Qwen3.5-4B or andywu86/narrative-analyst-qwen3.5-4b> --seed <seed>"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/andywu86/narrative-analyst-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -150,7 +150,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal: the first two full Halo SFT runs on one RTX PRO 6000, whose results set the final recipe; the self-distilled replay answers from Qwen/Qwen3.5-4B with vLLM on L40S; most eval runs (competition/narrative/modal_app.py). About 19.7 USD by Modal's billing report. OpenRouter: the open-weight models that wrote the synthetic posts and news rows (z-ai/glm-5.3-flash), the eval posts B and the row screens (openai/gpt-oss-120b), the teacher answers (openai/gpt-oss-20b), the prompt translations and the real-text spans; about 6.0 USD. The final training run and its evals ran on Hugging Face Jobs, which is not a partner platform. Details are in the writeup's Platforms used section."          # which partner platforms you used, and for what
-  url: "https://huggingface.co/spaces/{HF_NS}/narrative-analyst"           # where to look at what you built, for example a demo
+  url: "https://huggingface.co/spaces/andywu86/narrative-analyst"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------

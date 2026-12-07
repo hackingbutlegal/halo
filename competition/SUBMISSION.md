@@ -5,8 +5,8 @@
 - Track: ft-hf
 - Model: Qwen/Qwen3.5-4B
 - Best-use tracks: modal, openrouter
-- Team lead: @{GH_HANDLE}
-- Branch of the public fork that holds the final code: {GH_FORK}, branch `work`
+- Team lead: @hackingbutlegal
+- Branch of the public fork that holds the final code: https://github.com/hackingbutlegal/halo, branch `work`
 
 ## What changed and why
 
@@ -23,10 +23,10 @@ On the same run, the false-positive rate on debunking and news posts (`none_a` +
 ## How to reproduce
 
 ```bash
-python competition/narrative/eval.py --model {HF_NS}/narrative-analyst-qwen3.5-4b --seed 1234
+python competition/narrative/eval.py --model andywu86/narrative-analyst-qwen3.5-4b --seed 1234
 ```
 
-The same command with `--model Qwen/Qwen3.5-4B` scores the base model. It needs one GPU and no token, and downloads the eval sets from `{HF_NS}/narrative-analyst-eval` at revision {EVAL_REVISION}. On one RTX PRO 6000 it took 7.0 minutes for the base model with its download, 5.0 minutes on a rerun, and 3.8 minutes for the fine-tune, which was downloaded before the timer started. To retrain and merge, in the Halo image from the root of the checkout:
+The same command with `--model Qwen/Qwen3.5-4B` scores the base model. It needs one GPU and no token, and downloads the eval sets from `andywu86/narrative-analyst-eval` at revision 88a4e78aaa02d2cd9282411588f66798f0b72269. On one RTX PRO 6000 it took 7.0 minutes for the base model with its download, 5.0 minutes on a rerun, and 3.8 minutes for the fine-tune, which was downloaded before the timer started. To retrain and merge, in the Halo image from the root of the checkout:
 
 ```bash
 python scripts/training/sft.py competition/narrative/sft-qwen3.5-4b-narrative.yaml --output_dir=/tmp/narrative-sft --report_to=none
@@ -34,7 +34,7 @@ python competition/narrative/strip_mtp.py --model Qwen/Qwen3.5-4B --revision 851
 python scripts/after_training/merge_models.py --method linear --models /tmp/narrative-sft/checkpoint-1960:0.8 /tmp/qwen3.5-4b-without-mtp:0.2 --output_dir /tmp/narrative-analyst --tokenizer_source /tmp/narrative-sft/checkpoint-1960
 ```
 
-The training rows are read from `{HF_NS}/narrative-analyst-sft`.
+The training rows are read from `andywu86/narrative-analyst-sft`.
 
 ## What it builds on
 
@@ -48,4 +48,4 @@ It recognises documented storylines and is not a fact-checker. The labels inheri
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: @{GH_HANDLE}, 2026-12-02
+- Rules read and accepted by: @hackingbutlegal, 2026-12-02

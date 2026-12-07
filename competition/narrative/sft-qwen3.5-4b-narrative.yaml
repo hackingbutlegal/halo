@@ -15,7 +15,7 @@ attn_implementation: flash_attention_2
 
 # --- Dataset ---
 dataset:
-- "{HF_NS}/narrative-analyst-sft@train"
+- "andywu86/narrative-analyst-sft@train"
 conversation_field: messages
 test_size: 0.01
 dataset_num_proc: 8

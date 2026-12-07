@@ -14,10 +14,10 @@ evaluation all use that one prompt.
 
 ```bash
 python competition/narrative/eval.py --model Qwen/Qwen3.5-4B --seed 1234
-python competition/narrative/eval.py --model {HF_NS}/narrative-analyst-qwen3.5-4b --seed 1234
+python competition/narrative/eval.py --model andywu86/narrative-analyst-qwen3.5-4b --seed 1234
 ```
 
-The command downloads the public eval sets from `{HF_NS}/narrative-analyst-eval` with no token. It generates
+The command downloads the public eval sets from `andywu86/narrative-analyst-eval` with no token. It generates
 greedily with thinking off and at most 512 new tokens, through vLLM when it imports and transformers otherwise. The
 Halo training image has no vLLM, so there it uses transformers, in batches of 64 prompts of similar length. It
 prints one line per set with the seconds it took, and writes the answers and `scores.json` under the system temp
@@ -60,7 +60,7 @@ python scripts/after_training/merge_models.py --method linear \
   --output_dir /tmp/narrative-analyst --tokenizer_source /tmp/narrative-sft/checkpoint-1960
 ```
 
-The config reads the training rows from `{HF_NS}/narrative-analyst-sft`; one epoch on one GPU is 1,960 steps. The
+The config reads the training rows from `andywu86/narrative-analyst-sft`; one epoch on one GPU is 1,960 steps. The
 released model is the merge: 0.8 × the trained checkpoint + 0.2 × the base. The Hub checkpoint of the base stores a
 multi-token-prediction head (`mtp.*`) that the fine-tune does not, and `merge_models.py` refuses a `--models` entry
 whose keys differ, so `strip_mtp.py` writes the base without it; transformers drops that head at load anyway. The
@@ -70,7 +70,7 @@ Modal; nothing else depends on it.
 ## Run it locally
 
 ```bash
-hf download {HF_NS}/narrative-analyst-qwen3.5-4b --local-dir ~/narrative-analyst/checkpoint
+hf download andywu86/narrative-analyst-qwen3.5-4b --local-dir ~/narrative-analyst/checkpoint
 cp competition/narrative/Modelfile ~/narrative-analyst/
 ollama create narrative-analyst -q q8_0 -f ~/narrative-analyst/Modelfile
 python competition/narrative/analyze.py < post.txt

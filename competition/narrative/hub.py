@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-EVAL_REPO = "{HF_NS}/narrative-analyst-eval"
+EVAL_REPO = "andywu86/narrative-analyst-eval"
 EVAL_FILES = {
     "summaries": "eval/summaries.jsonl",
     "posts_a": "eval/posts_A.jsonl",
