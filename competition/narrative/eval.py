@@ -2,7 +2,8 @@
 
 Greedy decoding, thinking off, the training prompts of prompts.py. Every narrative set gets the attribution
 and invalid-answer rates, the none false-positive rate on its none items, and accuracy, lenient accuracy and macro-F1
-on the rest; general (opt-in) scores MMLU-Pro, Global-MMLU ru/uk and IFEval. vLLM when it imports, else transformers.
+on the rest; balanced triage accuracy is the mean of posts_b strict accuracy and the share of none_a + none_b items
+not flagged. General (opt-in) scores MMLU-Pro, Global-MMLU ru/uk and IFEval. vLLM when it imports, else transformers.
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ import attribution
 import fresh_items
 import general_ability
 import hub
-from metrics import bootstrap_ci, macro_f1, mean
+from metrics import bootstrap_ci, macro_f1, mean, stratified_bootstrap_ci
 from prompts import messages, parse
 
 DEFAULT_SETS = (
@@ -37,6 +38,7 @@ DEFAULT_SETS = (
 )
 ALL_SETS = (*DEFAULT_SETS, "general")
 ANSWER_TOKENS = 512
+TRIAGE_SETS = ("posts_b", "none_a", "none_b")
 
 Generate = Callable[[list[list[dict]], int], list[str]]
 
@@ -178,6 +180,31 @@ def score_narrative(items: list[dict], answers: dict[str, str]) -> dict:
     return result
 
 
+def triage_flags(scored: dict[str, tuple[list[dict], dict[str, str]]]) -> tuple[list[bool], list[bool]]:
+    """Per-item posts_b strict hits and none_a + none_b passes (an answer other than a family or "other")."""
+    items, answers = scored["posts_b"]
+    hits = [parse(answers[it["id"]])["narrative"] == it["gold"] for it in items]
+    passes = []
+    for side in ("none_a", "none_b"):
+        items, answers = scored[side]
+        passes += [parse(answers[it["id"]])["narrative"] in ("none", "invalid") for it in items]
+    return hits, passes
+
+
+def balanced_triage(hits: list[bool], passes: list[bool]) -> dict:
+    """Mean of posts_b strict accuracy and the none_ab pass rate (1 - none_ab none_false_positive); each set is
+    resampled on its own for the interval."""
+    return {
+        "value": round((mean(hits) + mean(passes)) / 2, 4),
+        "ci95": stratified_bootstrap_ci(
+            [len(hits), len(passes)],
+            lambda idx: (mean([hits[k] for k in idx[0]]) + mean([passes[k] for k in idx[1]])) / 2,
+        ),
+        "posts_b_accuracy": round(mean(hits), 4),
+        "none_ab_pass": round(mean(passes), 4),
+    }
+
+
 def score_general(items: list[dict], answers: dict[str, str]) -> dict:
     registry = general_ability.ifeval_registry()
     result = {
@@ -270,12 +297,17 @@ def main() -> None:
         items = [it | {"id": f"{side}|{it['id']}"} for side, it in both]
         answers = {f"{side}|{it['id']}": scored[side][1][it["id"]] for side, it in both}
         report["sets"]["none_ab"] = score_narrative(items, answers)
+    if all(name in scored for name in TRIAGE_SETS):
+        report["balanced_triage"] = balanced_triage(*triage_flags(scored))
     (out / "scores.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n")
 
     print(f"{args.model}  seed {args.seed}  backend {backend}")
     for name, scores in report["sets"].items():
         seconds = f"  {scores['seconds']}s" if "seconds" in scores else ""
         print(f"{name:<13}{scores.get('n', '')!s:>5}  {headline(name, scores)}{seconds}")
+    if "balanced_triage" in report:
+        triage = report["balanced_triage"]
+        print(f"balanced triage accuracy {triage['value']:.3f} {triage['ci95']}")
     print(f"answers and scores: {out}")
 
 

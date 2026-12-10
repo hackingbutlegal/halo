@@ -1,0 +1,8 @@
+{
+ "model": "<user>/narrative-analyst-qwen3.5-4b",
+ "seed": 1,
+ "revision": "44ede03d6d7ceab1f994befcb597ad985d810b05",
+ "value": 0.7983,
+ "posts_b_accuracy": 0.6918,
+ "none_ab_pass": 0.9048
+}

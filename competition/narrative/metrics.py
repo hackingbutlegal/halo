@@ -30,3 +30,14 @@ def bootstrap_ci(n: int, statistic: Callable[[list[int]], float], seed: int = 12
     rng = random.Random(seed)
     values = sorted(statistic([rng.randrange(n) for _ in range(n)]) for _ in range(BOOTSTRAP_RESAMPLES))
     return [round(values[int(0.025 * BOOTSTRAP_RESAMPLES)], 4), round(values[int(0.975 * BOOTSTRAP_RESAMPLES) - 1], 4)]
+
+
+def stratified_bootstrap_ci(
+    sizes: Sequence[int], statistic: Callable[[list[list[int]]], float], seed: int = 1234
+) -> list[float]:
+    """95% percentile interval of ``statistic`` when each group of ``sizes`` is resampled on its own (fixed seed)."""
+    rng = random.Random(seed)
+    values = sorted(
+        statistic([[rng.randrange(n) for _ in range(n)] for n in sizes]) for _ in range(BOOTSTRAP_RESAMPLES)
+    )
+    return [round(values[int(0.025 * BOOTSTRAP_RESAMPLES)], 4), round(values[int(0.975 * BOOTSTRAP_RESAMPLES) - 1], 4)]

@@ -20,8 +20,11 @@ python competition/narrative/eval.py --model andywu86/narrative-analyst-qwen3.5-
 The command downloads the public eval sets from `andywu86/narrative-analyst-eval` with no token. It generates
 greedily with thinking off and at most 512 new tokens, through vLLM when it imports and transformers otherwise. The
 Halo training image has no vLLM, so there it uses transformers, in batches of 64 prompts of similar length. It
-prints one line per set with the seconds it took, and writes the answers and `scores.json` under the system temp
-folder, or under `--out`. Greedy decoding makes every seed pick the same tokens, so repeated seeds show that a rerun
+prints one line per set with the seconds it took and the balanced triage accuracy: the mean of strict accuracy on
+`posts_b` and the share of `none_a` + `none_b` items not flagged (1 minus the `none_ab` false-positive rate), with
+each set resampled on its own for the interval. It writes the answers and `scores.json` under the system temp
+folder, or under `--out`. `triage.py RUN... --baseline RUN` recomputes that score from finished runs, checks it
+against their `scores.json` and adds the paired-bootstrap gain over the baseline. Greedy decoding makes every seed pick the same tokens, so repeated seeds show that a rerun
 matches. On one RTX PRO 6000 in `halo:blackwell-1.3.0`, a run over the default sets took 8.5 minutes for the base
 model with its download and 6.2 minutes on a rerun, and 6.9 and 4.6 minutes for the fine-tune.
 
@@ -104,11 +107,19 @@ to its author.
 
 ## Results
 
+Balanced triage accuracy went from 47.4% for the base model to 79.8% for the released model, a gain of 32.4 points
+(paired bootstrap 95% interval 27.6 to 37.2). It is the mean of two rates. Strict storyline accuracy on `posts_b`,
+propaganda posts by a rewriter family that wrote none of the training posts, went from 52.5% to 69.2% (+16.7
+points). The share of the 210 `none_a` + `none_b` posts, debunking posts and Wikinews-style news, that the model
+correctly leaves unflagged went from 42.4% to 90.5% (+48.1 points). The combined headline was chosen after the
+per-set results were in; its two components, storyline accuracy on posts_b and the none false-positive rate, were
+among the measures fixed before training.
+
 `results/` holds the logs behind the numbers in `competition/submission.yaml`:
 
 | Folder | What |
 |---|---|
-| `results/judge-path/` | `eval.py` in `halo:blackwell-1.3.0` (transformers) for the base and the released model, seeds 1234, 1 and 2: `scores.json`, the run log and timings, and the seed-1234 answers |
+| `results/judge-path/` | `eval.py` in `halo:blackwell-1.3.0` (transformers) for the base and the released model, seeds 1234, 1 and 2: `scores.json`, the run log and timings, the seed-1234 answers, and `balanced_triage.json` from `triage.py` |
 | `results/vllm/` | the 1,000 general items through vLLM 0.32.0 on one L40S, the base once and the released model twice: gzipped answers and their scores (`general_scores.jsonl` is `eval.py`'s scorer on those answers) |
 | `results/training/` | the training run's summary, trainer state, log (progress bars removed) and merge log |
 | `results/history/c80/` | the same logs for the previous release, trained on the retrain C rows without the real-register `none` rows (`training/`, `judge-path/`, `vllm/`, and `recipe/`: a three-step smoke of the training command and the merge of its checkpoint compared tensor by tensor with its weights) |

@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen3.5-4B",
+ "seed": 1,
+ "revision": "44ede03d6d7ceab1f994befcb597ad985d810b05",
+ "value": 0.4745,
+ "posts_b_accuracy": 0.5252,
+ "none_ab_pass": 0.4238
+}
