@@ -1,0 +1,16 @@
+{
+ "G2-general": {
+  "mmlu_pro": 67.4,
+  "gmmlu_ru": 73.0,
+  "gmmlu_uk": 68.5,
+  "ifeval_strict": 76.0,
+  "ifeval_loose": 79.0
+ },
+ "G2-general-r2": {
+  "mmlu_pro": 67.8,
+  "gmmlu_ru": 76.5,
+  "gmmlu_uk": 70.5,
+  "ifeval_strict": 73.0,
+  "ifeval_loose": 79.0
+ }
+}

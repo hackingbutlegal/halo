@@ -1,8 +1,12 @@
 {
- "model": "<user>/narrative-analyst-qwen3.5-4b",
+ "model": "andywu86/narrative-analyst-qwen3.5-4b",
  "seed": 2,
  "revision": "44ede03d6d7ceab1f994befcb597ad985d810b05",
- "value": 0.7983,
+ "value": 0.8102,
  "posts_b_accuracy": 0.6918,
- "none_ab_pass": 0.9048
+ "none_ab_pass": 0.9286,
+ "ci95": [
+  0.7779,
+  0.8402
+ ]
 }

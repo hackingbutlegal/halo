@@ -13,6 +13,8 @@ import urllib.request
 from pathlib import Path
 
 EVAL_REPO = "andywu86/narrative-analyst-eval"
+# The revision every reported score was measured on; later commits to the repo changed its README only.
+EVAL_REVISION = "44ede03d6d7ceab1f994befcb597ad985d810b05"
 EVAL_FILES = {
     "summaries": "eval/summaries.jsonl",
     "posts_a": "eval/posts_A.jsonl",
@@ -39,7 +41,7 @@ def default_cache() -> Path:
     return Path(tempfile.gettempdir()) / "narrative-analyst" / "hub"
 
 
-def fetch(name: str, repo: str = EVAL_REPO, revision: str = "main", cache: Path | None = None) -> Path:
+def fetch(name: str, repo: str = EVAL_REPO, revision: str = EVAL_REVISION, cache: Path | None = None) -> Path:
     """Local path of EVAL_FILES[name] from a public dataset repo, downloaded once per revision."""
     target = (cache or default_cache()) / repo.replace("/", "--") / revision / EVAL_FILES[name]
     if not target.exists():

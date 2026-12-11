@@ -1,0 +1,30 @@
+{
+ "items": "first 40 GSM8K test questions",
+ "settings": "Ollama 0.40.21, 8-bit weights, greedy, num_predict 3072",
+ "results": {
+  "base_nothink": {
+   "n": 40,
+   "correct": 37,
+   "with_reasoning": 0,
+   "hit_token_limit": 0
+  },
+  "base_think": {
+   "n": 40,
+   "correct": 20,
+   "with_reasoning": 40,
+   "hit_token_limit": 20
+  },
+  "g80_nothink": {
+   "n": 40,
+   "correct": 37,
+   "with_reasoning": 0,
+   "hit_token_limit": 1
+  },
+  "g80_think": {
+   "n": 40,
+   "correct": 25,
+   "with_reasoning": 40,
+   "hit_token_limit": 15
+  }
+ }
+}

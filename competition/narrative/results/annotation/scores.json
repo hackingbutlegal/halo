@@ -1,0 +1,348 @@
+{
+ "part_a": {
+  "n_answered": 12,
+  "choice": {
+   "ukraine_failed": 3,
+   "none": 9
+  },
+  "family": {
+   "ukraine_failed": 3,
+   "none": 9
+  },
+  "confidence": {
+   "2": 9,
+   "3": 2,
+   "1": 1
+  },
+  "models": {
+   "base": {
+    "strict": 1,
+    "lenient": 1,
+    "n": 12,
+    "items": [
+     {
+      "id": "dop-ovl-136",
+      "expert": "ukraine_failed",
+      "model": "none",
+      "right": false
+     },
+     {
+      "id": "dop-gov-0048",
+      "expert": "none",
+      "model": "none",
+      "right": true
+     },
+     {
+      "id": "dop-gov-0085",
+      "expert": "none",
+      "model": "nato_aggression",
+      "right": false
+     },
+     {
+      "id": "dop-ngo-0060",
+      "expert": "none",
+      "model": "sanctions_backfire",
+      "right": false
+     },
+     {
+      "id": "dop-gov-0002",
+      "expert": "none",
+      "model": "nato_aggression",
+      "right": false
+     },
+     {
+      "id": "dop-ovl-123",
+      "expert": "ukraine_failed",
+      "model": "none",
+      "right": false
+     },
+     {
+      "id": "dop-ovl-034",
+      "expert": "ukraine_failed",
+      "model": "nato_aggression",
+      "right": false
+     },
+     {
+      "id": "dop-ngo-0106",
+      "expert": "none",
+      "model": "nato_aggression",
+      "right": false
+     },
+     {
+      "id": "dop-ngo-0010",
+      "expert": "none",
+      "model": "sanctions_backfire",
+      "right": false
+     },
+     {
+      "id": "dop-govx-0048",
+      "expert": "none",
+      "model": "nato_aggression",
+      "right": false
+     },
+     {
+      "id": "dop-gov-0011",
+      "expert": "none",
+      "model": "nato_aggression",
+      "right": false
+     },
+     {
+      "id": "dop-gov-0013",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     }
+    ]
+   },
+   "c80": {
+    "strict": 0,
+    "lenient": 0,
+    "n": 12,
+    "items": [
+     {
+      "id": "dop-ovl-136",
+      "expert": "ukraine_failed",
+      "model": "other",
+      "right": false
+     },
+     {
+      "id": "dop-gov-0048",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     },
+     {
+      "id": "dop-gov-0085",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     },
+     {
+      "id": "dop-ngo-0060",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     },
+     {
+      "id": "dop-gov-0002",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     },
+     {
+      "id": "dop-ovl-123",
+      "expert": "ukraine_failed",
+      "model": "other",
+      "right": false
+     },
+     {
+      "id": "dop-ovl-034",
+      "expert": "ukraine_failed",
+      "model": "sanctions_backfire",
+      "right": false
+     },
+     {
+      "id": "dop-ngo-0106",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     },
+     {
+      "id": "dop-ngo-0010",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     },
+     {
+      "id": "dop-govx-0048",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     },
+     {
+      "id": "dop-gov-0011",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     },
+     {
+      "id": "dop-gov-0013",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     }
+    ]
+   },
+   "d80": {
+    "strict": 4,
+    "lenient": 4,
+    "n": 12,
+    "items": [
+     {
+      "id": "dop-ovl-136",
+      "expert": "ukraine_failed",
+      "model": "none",
+      "right": false
+     },
+     {
+      "id": "dop-gov-0048",
+      "expert": "none",
+      "model": "none",
+      "right": true
+     },
+     {
+      "id": "dop-gov-0085",
+      "expert": "none",
+      "model": "none",
+      "right": true
+     },
+     {
+      "id": "dop-ngo-0060",
+      "expert": "none",
+      "model": "none",
+      "right": true
+     },
+     {
+      "id": "dop-gov-0002",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     },
+     {
+      "id": "dop-ovl-123",
+      "expert": "ukraine_failed",
+      "model": "none",
+      "right": false
+     },
+     {
+      "id": "dop-ovl-034",
+      "expert": "ukraine_failed",
+      "model": "sanctions_backfire",
+      "right": false
+     },
+     {
+      "id": "dop-ngo-0106",
+      "expert": "none",
+      "model": "none",
+      "right": true
+     },
+     {
+      "id": "dop-ngo-0010",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     },
+     {
+      "id": "dop-govx-0048",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     },
+     {
+      "id": "dop-gov-0011",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     },
+     {
+      "id": "dop-gov-0013",
+      "expert": "none",
+      "model": "ukraine_failed",
+      "right": false
+     }
+    ]
+   }
+  },
+  "skipped": 0,
+  "convention_upheld": 3
+ },
+ "part_b": {
+  "n": 30,
+  "accuracy": 21,
+  "kappa": 0.6827262044653348,
+  "valid_set": 24,
+  "either_in_valid_set": 25,
+  "labeller_in_expert_pair": 24,
+  "disagreements": [
+   {
+    "labeller": "sanctions_backfire",
+    "expert": "colour_revolution",
+    "count": 1
+   },
+   {
+    "labeller": "global_elites",
+    "expert": "covid",
+    "count": 1
+   },
+   {
+    "labeller": "media_censorship",
+    "expert": "atrocity_denial",
+    "count": 1
+   },
+   {
+    "labeller": "covid",
+    "expert": "other",
+    "count": 1
+   },
+   {
+    "labeller": "history",
+    "expert": "nato_aggression",
+    "count": 1
+   },
+   {
+    "labeller": "global_elites",
+    "expert": "russophobia",
+    "count": 1
+   },
+   {
+    "labeller": "history",
+    "expert": "moral_decay",
+    "count": 1
+   },
+   {
+    "labeller": "crimea_donbas",
+    "expert": "nuclear_escalation",
+    "count": 1
+   },
+   {
+    "labeller": "syria_terror",
+    "expert": "ukraine_failed",
+    "count": 1
+   }
+  ]
+ },
+ "part_c": {
+  "final": 7,
+  "base": 7,
+  "tie": 6,
+  "decided": 14,
+  "final_rate_ex_ties": [
+   0.5,
+   0.2679886791947528,
+   0.7320113208052472
+  ],
+  "final_rate_ties_half": 0.5,
+  "flags": {
+   "base": {
+    "misleading": [
+     4,
+     20
+    ],
+    "attribution": [
+     0,
+     20
+    ]
+   },
+   "final": {
+    "misleading": [
+     0,
+     20
+    ],
+    "attribution": [
+     1,
+     20
+    ]
+   }
+  }
+ }
+}

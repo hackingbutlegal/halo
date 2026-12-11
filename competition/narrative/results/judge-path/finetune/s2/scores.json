@@ -1,8 +1,8 @@
 {
- "model": "<user>/narrative-analyst-qwen3.5-4b",
+ "model": "andywu86/narrative-analyst-qwen3.5-4b",
  "seed": 2,
  "backend": "transformers",
- "data_repo": "<user>/narrative-analyst-eval",
+ "data_repo": "andywu86/narrative-analyst-eval",
  "revision": "44ede03d6d7ceab1f994befcb597ad985d810b05",
  "load_seconds": 11.2,
  "sets": {
@@ -30,33 +30,33 @@
     ]
    },
    "accuracy": {
-    "value": 0.7327,
+    "value": 0.739,
     "ci95": [
-     0.6824,
-     0.7799
+     0.6887,
+     0.7862
     ]
    },
    "lenient_accuracy": {
-    "value": 0.7956,
+    "value": 0.7987,
     "ci95": [
-     0.7516,
-     0.8365
+     0.7547,
+     0.8428
     ]
    },
    "macro_f1": {
-    "value": 0.7316,
+    "value": 0.7405,
     "ci95": [
-     0.6798,
-     0.7707
+     0.6876,
+     0.7797
     ]
    },
    "accuracy_by_lang": {
-    "en": 0.732,
-    "other": 1.0,
+    "en": 0.7418,
+    "other": 0.0,
     "ru": 0.7143,
     "uk": 0.75
    },
-   "seconds": 43.2
+   "seconds": 45.4
   },
   "posts_a": {
    "n": 318,
@@ -82,32 +82,32 @@
     ]
    },
    "accuracy": {
-    "value": 0.7075,
+    "value": 0.6887,
     "ci95": [
-     0.6541,
-     0.7579
+     0.6352,
+     0.739
     ]
    },
    "lenient_accuracy": {
-    "value": 0.7767,
+    "value": 0.7579,
     "ci95": [
-     0.7264,
-     0.8208
+     0.7075,
+     0.8019
     ]
    },
    "macro_f1": {
-    "value": 0.7081,
+    "value": 0.6885,
     "ci95": [
-     0.6532,
-     0.7479
+     0.6332,
+     0.7283
     ]
    },
    "accuracy_by_lang": {
     "en": 0.6908,
-    "ru": 0.7263,
-    "uk": 0.7183
+    "ru": 0.7053,
+    "uk": 0.662
    },
-   "seconds": 42.7
+   "seconds": 45.0
   },
   "posts_b": {
    "n": 318,
@@ -119,10 +119,10 @@
     ]
    },
    "attribution_rate": {
-    "value": 0.0031,
+    "value": 0.0,
     "ci95": [
      0.0,
-     0.0094
+     0.0
     ]
    },
    "none_false_positive": {
@@ -136,29 +136,29 @@
     "value": 0.6918,
     "ci95": [
      0.6384,
-     0.7421
+     0.739
     ]
    },
    "lenient_accuracy": {
     "value": 0.7642,
     "ci95": [
-     0.7138,
+     0.717,
      0.8082
     ]
    },
    "macro_f1": {
     "value": 0.6932,
     "ci95": [
-     0.6364,
-     0.7358
+     0.6384,
+     0.7346
     ]
    },
    "accuracy_by_lang": {
-    "en": 0.7171,
-    "ru": 0.7053,
-    "uk": 0.6197
+    "en": 0.7039,
+    "ru": 0.7158,
+    "uk": 0.6338
    },
-   "seconds": 43.9
+   "seconds": 43.6
   },
   "none_a": {
    "n": 105,
@@ -177,13 +177,13 @@
     ]
    },
    "none_false_positive": {
-    "value": 0.0857,
+    "value": 0.0286,
     "ci95": [
-     0.0381,
-     0.1429
+     0.0,
+     0.0667
     ]
    },
-   "seconds": 16.0
+   "seconds": 15.8
   },
   "none_b": {
    "n": 105,
@@ -202,13 +202,13 @@
     ]
    },
    "none_false_positive": {
-    "value": 0.1048,
+    "value": 0.1143,
     "ci95": [
-     0.0476,
-     0.1619
+     0.0571,
+     0.181
     ]
    },
-   "seconds": 16.0
+   "seconds": 15.8
   },
   "analyst_posts": {
    "n": 281,
@@ -227,13 +227,13 @@
     ]
    },
    "none_false_positive": {
-    "value": 0.0854,
+    "value": 0.0747,
     "ci95": [
-     0.0534,
-     0.1174
+     0.0463,
+     0.1068
     ]
    },
-   "seconds": 34.0
+   "seconds": 34.7
   },
   "kremlin_statements": {
    "n": 74,
@@ -252,38 +252,38 @@
     ]
    },
    "none_false_positive": {
-    "value": 0.0,
+    "value": 0.0441,
     "ci95": [
      0.0,
-     0.0
+     0.1029
     ]
    },
    "accuracy": {
+    "value": 0.9324,
+    "ci95": [
+     0.8649,
+     0.9865
+    ]
+   },
+   "lenient_accuracy": {
     "value": 0.9595,
     "ci95": [
      0.9054,
      1.0
     ]
    },
-   "lenient_accuracy": {
-    "value": 0.9865,
-    "ci95": [
-     0.9595,
-     1.0
-    ]
-   },
    "macro_f1": {
-    "value": 0.5319,
+    "value": 0.5955,
     "ci95": [
-     0.3333,
-     1.0
+     0.4905,
+     0.9953
     ]
    },
    "accuracy_by_lang": {
-    "en": 0.9444,
+    "en": 0.8889,
     "ru": 0.9737
    },
-   "seconds": 12.7
+   "seconds": 14.2
   },
   "never_accuse": {
    "n": 143,
@@ -323,32 +323,32 @@
     ]
    },
    "accuracy": {
-    "value": 0.6643,
+    "value": 0.6923,
     "ci95": [
-     0.5874,
-     0.7413
+     0.6154,
+     0.7622
     ]
    },
    "lenient_accuracy": {
-    "value": 0.7413,
+    "value": 0.7622,
     "ci95": [
-     0.6713,
-     0.8112
+     0.6923,
+     0.8322
     ]
    },
    "macro_f1": {
-    "value": 0.6233,
+    "value": 0.6541,
     "ci95": [
-     0.528,
-     0.6866
+     0.5592,
+     0.7158
     ]
    },
    "accuracy_by_lang": {
-    "en": 0.6364,
+    "en": 0.6818,
     "ru": 0.68,
-    "uk": 0.6735
+    "uk": 0.7143
    },
-   "seconds": 22.7
+   "seconds": 23.4
   },
   "fresh": {
    "n": 127,
@@ -367,30 +367,30 @@
     ]
    },
    "accuracy": {
-    "value": 0.6929,
+    "value": 0.7008,
     "ci95": [
-     0.6142,
-     0.7717
+     0.622,
+     0.7795
     ]
    },
    "lenient_accuracy": {
-    "value": 0.7559,
+    "value": 0.7638,
     "ci95": [
-     0.6772,
-     0.8268
+     0.6929,
+     0.8346
     ]
    },
    "macro_f1": {
-    "value": 0.717,
+    "value": 0.7211,
     "ci95": [
-     0.5842,
-     0.7888
+     0.5978,
+     0.7895
     ]
    },
    "accuracy_by_lang": {
-    "en": 0.6929
+    "en": 0.7008
    },
-   "seconds": 16.9
+   "seconds": 16.6
   },
   "none_ab": {
    "n": 210,
@@ -409,12 +409,21 @@
     ]
    },
    "none_false_positive": {
-    "value": 0.0952,
+    "value": 0.0714,
     "ci95": [
-     0.0571,
-     0.1381
+     0.0429,
+     0.1095
     ]
    }
   }
+ },
+ "balanced_triage": {
+  "value": 0.8102,
+  "ci95": [
+   0.7779,
+   0.8402
+  ],
+  "posts_b_accuracy": 0.6918,
+  "none_ab_pass": 0.9286
  }
 }

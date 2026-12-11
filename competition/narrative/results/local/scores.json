@@ -1,0 +1,102 @@
+{
+ "tass": {
+  "n": 145,
+  "n_none": 68,
+  "base_strict": 64.8,
+  "base_noneFP": 30.9,
+  "D80_strict": 74.5,
+  "D80_noneFP": 1.5,
+  "G80_strict": 77.9,
+  "G80_noneFP": 4.4,
+  "G2_strict": 76.6,
+  "G2_noneFP": 2.9,
+  "G2-D80_strict_ci95": [
+   -2.1,
+   6.9
+  ],
+  "G2-D80_noneFP_ci95": [
+   0.0,
+   4.4
+  ]
+ },
+ "rt": {
+  "n": 83,
+  "n_none": 64,
+  "base_strict": 78.3,
+  "base_noneFP": 14.1,
+  "D80_strict": 84.3,
+  "D80_noneFP": 3.1,
+  "G80_strict": 84.3,
+  "G80_noneFP": 1.6,
+  "G2_strict": 86.7,
+  "G2_noneFP": 3.1,
+  "G2-D80_strict_ci95": [
+   -2.4,
+   7.2
+  ],
+  "G2-D80_noneFP_ci95": [
+   -4.7,
+   4.7
+  ]
+ },
+ "mid": {
+  "n": 121,
+  "n_none": 67,
+  "base_strict": 76.9,
+  "base_noneFP": 9.0,
+  "D80_strict": 83.5,
+  "D80_noneFP": 3.0,
+  "G80_strict": 81.0,
+  "G80_noneFP": 4.5,
+  "G2_strict": 83.5,
+  "G2_noneFP": 3.0,
+  "G2-D80_strict_ci95": [
+   -3.3,
+   4.1
+  ],
+  "G2-D80_noneFP_ci95": [
+   -4.5,
+   4.5
+  ]
+ },
+ "doppel": {
+  "n": 18,
+  "n_none": 5,
+  "base_strict": 38.9,
+  "base_noneFP": 0.0,
+  "D80_strict": 66.7,
+  "D80_noneFP": 0.0,
+  "G80_strict": 66.7,
+  "G80_noneFP": 0.0,
+  "G2_strict": 55.6,
+  "G2_noneFP": 0.0,
+  "G2-D80_strict_ci95": [
+   -27.8,
+   0.0
+  ],
+  "G2-D80_noneFP_ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "rtw2": {
+  "n": 200,
+  "n_none": 144,
+  "base_strict": 68.5,
+  "base_noneFP": 21.5,
+  "D80_strict": 77.5,
+  "D80_noneFP": 4.9,
+  "G80_strict": 76.0,
+  "G80_noneFP": 5.6,
+  "G2_strict": 77.0,
+  "G2_noneFP": 4.9,
+  "G2-D80_strict_ci95": [
+   -3.0,
+   2.0
+  ],
+  "G2-D80_noneFP_ci95": [
+   -2.8,
+   2.8
+  ]
+ }
+}

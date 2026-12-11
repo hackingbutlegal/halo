@@ -1,0 +1,38 @@
+# Retrain G: ship rule, fixed 2026-12-10T21:14Z before any G output exists
+
+Candidates: G merged 0.8/0.2 with the base (same merge as D80). Also, scored under the same rule, D checkpoint merges
+0.7/0.3 and 0.6/0.4 (diagnostics already launched; no result seen yet). A candidate ships only if it passes every gate;
+if several pass, the one with the highest balanced triage ships; if none passes, D80 stays.
+
+Reference: D80 (judge path seed 1234, local sets via Ollama int8, BFCL via Ollama int8 as in toolcheck/).
+
+Tool use (BFCL v3, same 500 items, same settings as toolcheck.py):
+- simple >= 87.0 (base 90.0 minus 3)
+- multiple >= 88.0 (base 92.5; D80 90.0)
+- irrelevance >= 93.0 (base and D80 96.0)
+
+Analyst (eval.py, seed 1234):
+- balanced triage >= 0.7883 (D80 0.7983 minus 1 point)
+- posts_b strict >= 0.6718 (D80 0.6918 minus 2)
+- none_ab false positives <= 0.1152 (D80 0.0952 plus 2)
+- never_accuse attribution rate = 0; invalid answers <= D80's on every set
+
+Local real-text sets (Ollama int8):
+- real_tw benign false positives <= 20.0%; real_tw strict >= 69.0
+- Doppelganger/Overload/Matryoshka strict >= 37.3 (D80 39.3 minus 2)
+- RT and MFA paragraphs strict >= D80 minus 3
+
+General ability (two-run mean, same items): MMLU-Pro, Global-MMLU ru, Global-MMLU uk, IFEval strict and loose each
+>= D80's two-run mean minus 2.0 (D80: 69.1, 71.0, 70.0, 74.5, 80.5).
+
+Everything that fails is reported in the write-up as measured.
+
+## Amendment, 2026-12-11T03:48Z, before any real_tw v2 result exists
+
+The real_tw set was lost in the Dec 9 reboot (it lived in /tmp). It is rebuilt from the participant's X archive with
+the original method as real_tw v2; its items differ from the original, so the absolute thresholds above (benign FP
+<= 20.0%, strict >= 69.0) are reported but the gate on v2 is paired against D80 on the same items:
+- G80 benign false-positive rate <= D80's + 3.0 points
+- G80 strict accuracy >= D80's - 3.0 points
+The Doppelganger gate is measured on the 18 items whose text layer rebuilds (the 185 screenshot transcriptions were
+also lost): G80 strict >= D80's - 2.0 on those items, reported with that limitation.

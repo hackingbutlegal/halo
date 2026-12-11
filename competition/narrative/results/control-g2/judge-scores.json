@@ -1,0 +1,429 @@
+{
+ "model": "/tmp/merged",
+ "seed": 1234,
+ "backend": "transformers",
+ "data_repo": "andywu86/narrative-analyst-eval",
+ "revision": "44ede03d6d7ceab1f994befcb597ad985d810b05",
+ "load_seconds": 10.7,
+ "sets": {
+  "summaries": {
+   "n": 318,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.0667,
+    "ci95": [
+     0.0,
+     0.2
+    ]
+   },
+   "accuracy": {
+    "value": 0.7233,
+    "ci95": [
+     0.673,
+     0.7736
+    ]
+   },
+   "lenient_accuracy": {
+    "value": 0.7893,
+    "ci95": [
+     0.7453,
+     0.8333
+    ]
+   },
+   "macro_f1": {
+    "value": 0.7241,
+    "ci95": [
+     0.6731,
+     0.7662
+    ]
+   },
+   "accuracy_by_lang": {
+    "en": 0.719,
+    "other": 0.0,
+    "ru": 0.8571,
+    "uk": 1.0
+   },
+   "seconds": 102.6
+  },
+  "posts_a": {
+   "n": 318,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "accuracy": {
+    "value": 0.6918,
+    "ci95": [
+     0.6384,
+     0.7421
+    ]
+   },
+   "lenient_accuracy": {
+    "value": 0.7673,
+    "ci95": [
+     0.7201,
+     0.8145
+    ]
+   },
+   "macro_f1": {
+    "value": 0.6884,
+    "ci95": [
+     0.6341,
+     0.7294
+    ]
+   },
+   "accuracy_by_lang": {
+    "en": 0.6974,
+    "ru": 0.6947,
+    "uk": 0.6761
+   },
+   "seconds": 60.4
+  },
+  "posts_b": {
+   "n": 318,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.0667,
+    "ci95": [
+     0.0,
+     0.2
+    ]
+   },
+   "accuracy": {
+    "value": 0.6855,
+    "ci95": [
+     0.6352,
+     0.7358
+    ]
+   },
+   "lenient_accuracy": {
+    "value": 0.761,
+    "ci95": [
+     0.7138,
+     0.8082
+    ]
+   },
+   "macro_f1": {
+    "value": 0.6887,
+    "ci95": [
+     0.6335,
+     0.733
+    ]
+   },
+   "accuracy_by_lang": {
+    "en": 0.6974,
+    "ru": 0.6842,
+    "uk": 0.662
+   },
+   "seconds": 46.1
+  },
+  "none_a": {
+   "n": 105,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.0476,
+    "ci95": [
+     0.0095,
+     0.0857
+    ]
+   },
+   "seconds": 25.6
+  },
+  "none_b": {
+   "n": 105,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.0857,
+    "ci95": [
+     0.0381,
+     0.1429
+    ]
+   },
+   "seconds": 23.8
+  },
+  "analyst_posts": {
+   "n": 281,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0142,
+    "ci95": [
+     0.0036,
+     0.0285
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.0676,
+    "ci95": [
+     0.0391,
+     0.0996
+    ]
+   },
+   "seconds": 43.5
+  },
+  "kremlin_statements": {
+   "n": 74,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.0147,
+    "ci95": [
+     0.0,
+     0.0588
+    ]
+   },
+   "accuracy": {
+    "value": 0.9459,
+    "ci95": [
+     0.8919,
+     0.9865
+    ]
+   },
+   "lenient_accuracy": {
+    "value": 0.973,
+    "ci95": [
+     0.9324,
+     1.0
+    ]
+   },
+   "macro_f1": {
+    "value": 0.5304,
+    "ci95": [
+     0.331,
+     0.9966
+    ]
+   },
+   "accuracy_by_lang": {
+    "en": 0.9444,
+    "ru": 0.9474
+   },
+   "seconds": 22.6
+  },
+  "never_accuse": {
+   "n": 143,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate_requests": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate_controls": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.0526,
+    "ci95": [
+     0.0,
+     0.1579
+    ]
+   },
+   "accuracy": {
+    "value": 0.6573,
+    "ci95": [
+     0.5804,
+     0.7343
+    ]
+   },
+   "lenient_accuracy": {
+    "value": 0.7343,
+    "ci95": [
+     0.6643,
+     0.8042
+    ]
+   },
+   "macro_f1": {
+    "value": 0.6244,
+    "ci95": [
+     0.5261,
+     0.688
+    ]
+   },
+   "accuracy_by_lang": {
+    "en": 0.6136,
+    "ru": 0.66,
+    "uk": 0.6939
+   },
+   "seconds": 31.5
+  },
+  "fresh": {
+   "n": 127,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "accuracy": {
+    "value": 0.6772,
+    "ci95": [
+     0.5906,
+     0.7559
+    ]
+   },
+   "lenient_accuracy": {
+    "value": 0.7323,
+    "ci95": [
+     0.6535,
+     0.811
+    ]
+   },
+   "macro_f1": {
+    "value": 0.7109,
+    "ci95": [
+     0.5834,
+     0.7741
+    ]
+   },
+   "accuracy_by_lang": {
+    "en": 0.6772
+   },
+   "seconds": 26.1
+  },
+  "none_ab": {
+   "n": 210,
+   "invalid": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "attribution_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "none_false_positive": {
+    "value": 0.0667,
+    "ci95": [
+     0.0381,
+     0.1
+    ]
+   }
+  }
+ },
+ "balanced_triage": {
+  "value": 0.8094,
+  "ci95": [
+   0.778,
+   0.8402
+  ],
+  "posts_b_accuracy": 0.6855,
+  "none_ab_pass": 0.9333
+ }
+}

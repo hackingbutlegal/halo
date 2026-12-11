@@ -3,7 +3,8 @@
 Greedy decoding, thinking off, the training prompts of prompts.py. Every narrative set gets the attribution
 and invalid-answer rates, the none false-positive rate on its none items, and accuracy, lenient accuracy and macro-F1
 on the rest; balanced triage accuracy is the mean of posts_b strict accuracy and the share of none_a + none_b items
-not flagged. General (opt-in) scores MMLU-Pro, Global-MMLU ru/uk and IFEval. vLLM when it imports, else transformers.
+not flagged. General (opt-in) scores MMLU-Pro, Global-MMLU ru/uk and IFEval. A server at VLLM_SERVER_URL when set, else vLLM when it
+imports, else transformers.
 """
 
 from __future__ import annotations
@@ -12,10 +13,13 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import re
 import tempfile
 import time
+import urllib.request
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import attribution
@@ -107,11 +111,43 @@ def transformers_generator(model: str, seed: int, batch_size: int) -> Generate:
     return generate
 
 
+def server_generator(url: str, model: str, seed: int, workers: int) -> Generate:
+    """Chat completions from an OpenAI-compatible server (vLLM) that already serves ``model``: greedy, thinking off."""
+    endpoint = url.rstrip("/") + ("" if url.rstrip("/").endswith("/v1") else "/v1") + "/chat/completions"
+    headers = {"Content-Type": "application/json", "Authorization": f"Bearer {os.environ.get('VLLM_API_KEY', 'EMPTY')}"}
+
+    def one(conversation: list[dict], max_tokens: int) -> str:
+        body = {
+            "model": model,
+            "messages": conversation,
+            "temperature": 0.0,
+            "max_tokens": max_tokens,
+            "seed": seed,
+            "chat_template_kwargs": {"enable_thinking": False},
+        }
+        request = urllib.request.Request(endpoint, json.dumps(body).encode(), headers)
+        with urllib.request.urlopen(request, timeout=600) as response:
+            return json.load(response)["choices"][0]["message"]["content"] or ""
+
+    def generate(conversations: list[list[dict]], max_tokens: int) -> list[str]:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            return list(pool.map(lambda c: one(c, max_tokens), conversations))
+
+    return generate
+
+
 def build_generator(args: argparse.Namespace) -> tuple[str, Generate]:
     backend = args.backend
     if backend == "auto":
-        backend = "vllm" if importlib.util.find_spec("vllm") else "transformers"
+        if args.server_url:
+            backend = "server"
+        else:
+            backend = "vllm" if importlib.util.find_spec("vllm") else "transformers"
     max_model_len = 6144 if "general" in args.sets else 4096
+    if backend == "server":
+        if not args.server_url:
+            raise SystemExit("--backend server needs --server-url or VLLM_SERVER_URL")
+        return backend, server_generator(args.server_url, args.served_name or args.model, args.seed, args.workers)
     if backend == "vllm":
         return backend, vllm_generator(args.model, args.seed, max_model_len)
     return backend, transformers_generator(args.model, args.seed, args.batch_size)
@@ -255,9 +291,18 @@ def main() -> None:
         "--fresh-dir", type=Path, help="score fresh_items.py output (DIR/items.jsonl) instead of the sealed pool"
     )
     ap.add_argument("--data-repo", default=hub.EVAL_REPO, help="public Hub dataset that holds the eval files")
-    ap.add_argument("--revision", default="main", help="branch, tag or commit of --data-repo")
+    ap.add_argument(
+        "--revision", default=hub.EVAL_REVISION, help="branch, tag or commit of --data-repo (default: the measured one)"
+    )
     ap.add_argument("--data-dir", type=Path, help="a local folder in the Hub repo's layout, instead of downloading")
-    ap.add_argument("--backend", choices=["auto", "vllm", "transformers"], default="auto")
+    ap.add_argument("--backend", choices=["auto", "server", "vllm", "transformers"], default="auto")
+    ap.add_argument(
+        "--server-url",
+        default=os.environ.get("VLLM_SERVER_URL"),
+        help="OpenAI-compatible server that serves --model (default: VLLM_SERVER_URL); auto picks it when set",
+    )
+    ap.add_argument("--served-name", help="the model's name on the server, when it differs from --model")
+    ap.add_argument("--workers", type=int, default=32, help="server backend only: requests in flight")
     ap.add_argument("--batch-size", type=int, default=64, help="transformers backend only")
     ap.add_argument("--out", type=Path, help="answers and scores (default: a folder under the system temp dir)")
     args = ap.parse_args()

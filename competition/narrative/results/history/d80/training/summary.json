@@ -1,0 +1,19 @@
+{
+  "run": "retrainD",
+  "started_utc": "2026-12-07T16:51:10Z",
+  "halo_package": "/workspace/halo/__init__.py",
+  "halo_commit": "95202b2af9795e1a96e69b00c2cd4444f3c8b50d",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "train_command": "python /workspace/scripts/training/sft.py /job/configs/sft-qwen3.5-4b-narr-retrainD.yaml --output_dir=/tmp/run/output",
+  "train_returncode": 0,
+  "train_wall_seconds": 6615.9,
+  "peak_gpu_memory_mib": 75052,
+  "checkpoints": [
+    "checkpoint-2155"
+  ],
+  "merge_command": "python /workspace/scripts/after_training/merge_models.py --method linear --models /tmp/run/output/checkpoint-2155:0.8 /tmp/base-without-mtp:0.2 --output_dir /tmp/run/merged --tokenizer_source /tmp/run/output/checkpoint-2155",
+  "merge_returncode": 0,
+  "merge_wall_seconds": 54.9,
+  "finished_utc": "2026-12-07T18:43:27Z"
+}

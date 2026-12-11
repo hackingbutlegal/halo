@@ -1,0 +1,12 @@
+{
+ "items": 671,
+ "base_flagged": 21,
+ "d80_flagged": 2,
+ "g80_flagged": 1,
+ "base_minus_g80_pts": 2.98,
+ "ci95": [
+  1.64,
+  4.32
+ ],
+ "note": "first verdict per answer; answers the rate limit left unscored were asked again once"
+}

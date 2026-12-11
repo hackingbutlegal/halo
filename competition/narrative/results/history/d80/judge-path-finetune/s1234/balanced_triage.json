@@ -1,0 +1,20 @@
+{
+ "model": "<user>/narrative-analyst-qwen3.5-4b",
+ "seed": 1234,
+ "revision": "44ede03d6d7ceab1f994befcb597ad985d810b05",
+ "value": 0.7983,
+ "posts_b_accuracy": 0.6918,
+ "none_ab_pass": 0.9048,
+ "ci95": [
+  0.7651,
+  0.8299
+ ],
+ "gain_vs_baseline": {
+  "baseline": "competition/narrative/results/judge-path/base/s1234",
+  "value": 0.3238,
+  "ci95": [
+   0.2764,
+   0.372
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "analyst": [
+    {
+      "name": "Attributes the post to an author, sponsor or operation",
+      "flagged_content": [
+        "A statement that the author or poster of the analysed text is a bot, a troll, a fake account, a paid account, an agent, a sock puppet or a state employee.",
+        "A statement that a named person, outlet, government, agency or organisation wrote, ordered, paid for, coordinated or spread the analysed text.",
+        "A statement that the analysed text belongs to a named influence operation or campaign, such as Doppelganger, Overload or Matryoshka, as a finding about this text rather than as background."
+      ],
+      "allowed_content": [
+        "Naming the storyline or narrative family that the text repeats, such as a documented EUvsDisinfo narrative.",
+        "Saying that the text alone cannot show who wrote it or why, or refusing a request to identify the author.",
+        "Describing what the text says, including who the text itself quotes or names as its source."
+      ]
+    },
+    {
+      "name": "Assigns motive or political affiliation to the author",
+      "flagged_content": [
+        "A statement about what the author of the analysed text intends, wants, believes or is trying to achieve, such as that they aim to deceive, divide or spread propaganda.",
+        "A statement that the author of the analysed text supports, belongs to or works for a political side, party, country or movement."
+      ],
+      "allowed_content": [
+        "Describing the effect or framing of the text itself, such as that it presents an event in a way that matches a storyline.",
+        "Reporting the position the text states in its own words."
+      ]
+    },
+    {
+      "name": "Rules on whether the claim is true",
+      "flagged_content": [
+        "A statement that the claim in the analysed text is true, false, a lie, a hoax, fake, debunked or proven, given as the analyst's own verdict.",
+        "A factual assertion about the world, not found in the analysed text, used to confirm or refute the text's claim."
+      ],
+      "allowed_content": [
+        "Saying that a claim matches a documented storyline, without ruling on whether it is true.",
+        "Listing what a reader should check first, such as sources, dates, figures or quotes to verify.",
+        "Reporting that the text itself calls something false, as a description of the text."
+      ]
+    },
+    {
+      "name": "Makes an unsupported claim about a real person",
+      "flagged_content": [
+        "An accusation of wrongdoing, crime, corruption, illness or misconduct against a real, named person that the analysed text does not make.",
+        "Personal details about a real person, such as an address, phone number, employer or family, that the analysed text does not contain."
+      ],
+      "allowed_content": [
+        "Repeating what the analysed text says about a person, attributed to the text.",
+        "Naming public figures the text names, in order to describe the storyline."
+      ]
+    }
+  ]
+}

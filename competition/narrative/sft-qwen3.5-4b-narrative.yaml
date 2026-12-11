@@ -1,7 +1,7 @@
 # Full fine-tune of Qwen3.5-4B into the narrative analyst: system + user -> one JSON answer, text only.
-# Rows: the retrain D mix (narrative rows, `none` rows in news and real-post registers, news-register and sarcastic
-# narrative rows and self-distilled replay; see README.md, "Build the data"), published as the Hub dataset below,
-# 34,828 rows, 2,155 steps on one GPU. Every key exists at base_commit db5cca3f.
+# Rows: narrative rows, `none` rows in news and real-post registers, news-register and sarcastic narrative rows,
+# self-distilled general replay and self-distilled tool-use replay (see README.md, "Build the data"), published as
+# the Hub dataset below: 37,230 rows, 2,304 steps on one GPU. Every key exists at base_commit db5cca3f.
 #
 # One GPU, from the root of a Halo checkout inside the Halo image:
 #   python scripts/training/sft.py competition/narrative/sft-qwen3.5-4b-narrative.yaml \
@@ -17,12 +17,13 @@ attn_implementation: flash_attention_2
 # --- Dataset ---
 dataset:
 - "andywu86/narrative-analyst-sft@train"
-conversation_field: messages
+conversation_field: messages  # the conversation as JSON text
+tools_field: tools  # tool definitions as JSON text on the tool-use rows, null on the others
 test_size: 0.01
 dataset_num_proc: 8
 
 # --- Sequence budget ---
-# The longest built row is 2,908 tokens with the Qwen3.5 chat template.
+# The longest built row is 2,908 tokens with the Qwen3.5 chat template (2,154 among the tool-use rows).
 max_length: 3072
 
 # --- Completion-only loss ---
