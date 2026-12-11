@@ -4,11 +4,12 @@
 
 - Track: ft-hf
 - Model: Qwen/Qwen3.5-4B
-- Best-use tracks: modal, openrouter, white-circle
+- Best-use tracks: modal, openrouter, white-circle, lovable
 - Team lead: @hackingbutlegal
 - Branch of the public fork that holds the final code: https://github.com/hackingbutlegal/halo, branch `work`
 - Write-up: https://huggingface.co/spaces/andywu86/narrative-analyst-writeup
 - Post on X: https://x.com/HackingButLegal/status/2131435335548563458
+- Web app: https://narrative-analyst.lovable.app
 
 ## What changed and why
 
